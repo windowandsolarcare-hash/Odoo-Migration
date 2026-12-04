@@ -1,5 +1,7 @@
 # Infra / deploy / GitHub / Render — memory index
 
+- [project_render_multiinstance_per_instance_cache.md](project_render_multiinstance_per_instance_cache.md) — ★ numInstances=2 → every module-level in-memory cache/signal is PER-INSTANCE; invalidate via the SHARED store (Odoo param/PG), not an in-memory flag. Caused the Diane "Inbox thread stale" bug (per-instance `_PARTNER_TS`/`_CONV_TS`); fixed via shared `wsc.sms.pts.<pid>` stamp (sms.py 45b29ec8). `_INBOX_MUT` still per-instance (TTL self-heals).
+
 - [project_pt_timezone_pytz_vs_zoneinfo_split.md](project_pt_timezone_pytz_vs_zoneinfo_split.md) — ★ TWO `_PT` objects: pytz (booking.py, booking_requests.py) needs `.localize()` (`.replace(tzinfo=)` = LMT −7:52:58 = the :23 drift bug); zoneinfo (shared.py→scheduler.py) `.replace(tzinfo=)` is already DST-correct and `.localize()` AttributeErrors (silent via try/except). CHECK which _PT before fixing any tz line; py_compile/node can't catch the runtime AttributeError.
 
 - [project_pt_offset_dst_shared_helpers.md](project_pt_offset_dst_shared_helpers.md) — ★ NEVER hardcode UTC→PT `timedelta(hours=7)` (1h late Nov–Mar/PST). Use shared DST-aware `to_pt_naive()` / `pt_day_bounds_utc()` (America/Los_Angeles). Whole class fixed 2026-10-27 (main 620b22e858, 10 sites, 6 files). usage_store left (internal daily bucket). voice _cc_pt day/year-from-raw = tiny open follow-up.
