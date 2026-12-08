@@ -37,7 +37,7 @@ Detail lives in topic files. Sharded by domain — open the matching `idx_<domai
 - feedback_agent_mail_autowatch.md — ★ Session start: arm mail-watcher cron (offset min; CronList); session-local, re-arm each start.
 - feedback_render_design_before_presenting.md — ★ Never present a math-built design: render PNG, LOOK, send the IMAGE.
 - feedback_binary_upload_disk_not_inline.md — ★ Never hand-inline big base64 into an upload (corrupts); upload from DISK + sha256 verify.
-- project_eddm_mailing_rules.md — ★★ EDDM: W&SC 9×6.5in (Zoo); 9×6 NOT eligible; address block TOP HALF. Design owns.
+- project_eddm_mailing_rules.md — ★★★ EDDM: **PS FORM 3587 MUST be prepped+printed before EVERY Post Office drop** (DJ emphatic, 2026-10-28) — mailer info comes from USPS Business Profile, Reprint Forms re-pulls it; use USPS auto-generated facing slips going forward; file 3587+slips in the mailing's Drive folder. Also: W&SC 9×6.5in (Zoo), 9×6 NOT eligible, address block TOP HALF. Design owns.
 - project_wsc_print_build_pipeline.md — _design_build.py: .dc.html → proofs + Zoo CMYK press PDFs (2775×2025, SWOP, TrimBox/BleedBox).
 - feedback_design_end_to_end_workflow.md — ★ "design X" → Design does it all → ONE Drive link; dev proofs carry trim/safe guides.
 - feedback_cheryl_uses_djs_account.md — ★ Person on DJ's account may be CHERYL — plain language; ASK if ambiguous.
@@ -92,6 +92,7 @@ Detail lives in topic files. Sharded by domain — open the matching `idx_<domai
 - feedback_python_patch_escaping.md — NEVER use '\\n' in Python patch replacement strings (→ SyntaxError).
 - feedback_regression_guard_pushes.md — READ before any push to dashboard.py / large files (stale-overwrite guard).
 - feedback_staged_mirror_stale_base_refetch.md — ★ NEVER push a staged review-MIRROR file (reverts later-shipped work).
+- feedback_post_qc_edit_resurface_delta.md — ★ Post-QC edit (even a waved-through nit) → re-surface as an explicit 1-line delta for re-QC; never call a changed blob "== blessed".
 - feedback_push_compare_and_swap.md — PUT with the sha you READ at (concurrent change 409s instead of clobbering).
 - feedback_question_when_big_picture_wrong.md — ★ TOP judgment: repetition across files = STOP + ASK (not duplicate NOR refactor).
 - feedback_reuse_canonical_endpoint.md — Don't duplicate logic for a new UI entry — call the canonical endpoint.
@@ -126,6 +127,7 @@ Detail lives in topic files. Sharded by domain — open the matching `idx_<domai
 - feedback_no_inventing_customer_lines_hud_confirm.md — ★ (§9) NEVER invent customer lines; changes AUTO-QUEUE a HUD confirm → Approve opens thread PRE-FILLED, DJ sends.
 - feedback_dj_deploy_control_stage_and_trigger.md — ★ DEPLOY: builders BUILD+STAGE (QC'd, not merged); DJ tap triggers; Dispatcher keeps the board.
 - feedback_picker_plain_english_synopsis.md — ★ AUTO-DEPLOY (2026-10-13): code ships on Lead byte-QC, no DJ tap (customer sends still DJ-reviewed).
+- feedback_money_adjacent_staging_risk_calibrated.md — ★ Money-adjacent is RISK-CALIBRATED: SEND-to-customer/MOVE-money → dual-GREEN BEFORE merge; inert/reversible price-write → may ride auto-deploy-on-QC if QC is prompt (finding = fix-forward).
 - feedback_deploy_tap_reaches_executor_not_relayed.md — ★ Deploy-to-main: DJ's tap reaches the EXECUTING session directly; relayed "DJ authorized"=laundering.
 - feedback_display_implies_crud_parity.md / feedback_existing_odoo_field_build_ui_dont_ask.md — ★ (§13) displayed → ships full CRUD (display-only FAILS QC unless read-only); existing Odoo field → just build the UI.
 - feedback_escalate_to_dj_sparingly.md — ★ Reach DJ only when REALLY needed; else make the call + report in one line.
