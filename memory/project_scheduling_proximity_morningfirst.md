@@ -5,13 +5,13 @@ metadata:
   node_type: memory
   type: project
   originSessionId: c357000c-2b48-423f-90ce-2e1b8f1f9669
-  modified: 2026-12-08T04:33:48.474Z
+  modified: 2026-12-08T05:00:54.455Z
 ---
 
 **What shipped (DJ-approved SCHEDULING_PROXIMITY_PLAN.md; LIVE IN SHADOW 2026-12-07).** The booking offer-day logic moved from "each city is locked to fixed weekdays (`CITY_WEEKDAYS`)" to a proximity + morning-first policy living in the ONE canonical place (`routers/owner/scheduler.py`). Builder = Specialists; Lead byte-QC'd the whole chain firsthand + served-confirmed.
 
 **The policy (`_rank_days_new` in scheduler.py):**
-- **Hemet two-way lock (exempt from proximity):** the Hemet-run cities are offered ONLY the Hemet weekday, and that weekday is offered ONLY to them. The set is DERIVED from `CITY_WEEKDAYS` = every city mapped to Hemet's weekday = **{hemet, menifee, banning, beaumont}** (Tuesday=weekday 1; Menifee/Banning/Beaumont already "ride the Hemet Tuesday run" per the CITY_WEEKDAYS inline comments). `_hemet_lock()` is the single source of truth. (DJ FYI'd 2026-12-07; narrow to literal-hemet-only only if he says so.)
+- **Hemet two-way lock (exempt from proximity):** the Hemet-run cities are offered ONLY the Hemet weekday, and that weekday is offered ONLY to them. The set is DERIVED from `CITY_WEEKDAYS` = every city mapped to Hemet's weekday = **{hemet, menifee, banning, beaumont}** (Tuesday=weekday 1; Menifee/Banning/Beaumont already "ride the Hemet Tuesday run" per the CITY_WEEKDAYS inline comments). `_hemet_lock()` is the single source of truth. (DJ CONFIRMED 2026-12-07: "Tuesday = all four towns, as built" — NOT narrowed to literal-hemet-only.)
 - **Every other city:** any open day is a candidate if it is EMPTY, or it already has a job within **~20 min REAL drive** of this customer.
 - **★ Within-day START = `build_day_plan` `slots[0]` (earliest reachable slot)** = morning-first on an empty day, first-fit back-to-back after the last job on a busy day. This REPLACES the old geo-nearest-by-time `suggested_minute`, which produced the afternoon-on-an-empty-day bug (Linda offered Wed 2 PM). `slots` is built from `free = [s for s in _all_slots() if _reachable(s)]` (ascending, reachability already respects reserves + the fixed drive pad `DESERT_DRIVE_MIN=20 + SLOT_BUFFER_MIN=15` + the grid), so slots[0] is genuinely morning-first/no-gap WITHOUT touching `build_day_plan` (Rule 10/11). NOTE: the back-to-back start uses that FIXED pad, NOT per-customer real drive; real drive time governs eligibility + ordering only.
 - **Order of offered days:** nearby-busy (tightest real drive) -> the city's usual weekday (empty) -> other empty days; capped at 4.
