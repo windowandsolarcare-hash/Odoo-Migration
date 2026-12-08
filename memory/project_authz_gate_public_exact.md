@@ -1,0 +1,17 @@
+---
+name: project_authz_gate_public_exact
+description: "A new endpoint under the /printing or /owner prefix is gated by routers/authz.py BEFORE its own handler runs — so a MACHINE (cookieless, self-token) endpoint 401s 'auth required' at the gate and never reaches its own token check UNLESS its exact path is added to PUBLIC_EXACT. QC the GATE posture, not just the handler's auth; and served-confirm by firing the real unauthed request (gate 401 vs handler 403 tells you which layer answered). Precedents in PUBLIC_EXACT: /printing/api/drive/download, /printing/api/nbhof/print-file."
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: c357000c-2b48-423f-90ce-2e1b8f1f9669
+  modified: 2026-12-08T05:15:55.264Z
+---
+
+**The trap (burned 2026-12-07, NBHOF press-file endpoint).** `routers/authz.py` runs an owner-authz gate in FRONT of the `/printing` and `/owner` prefixes (middleware, before any router handler). A request to a path under those prefixes that is NOT public gets `401 "auth required"` at the gate — the handler never runs. So a MACHINE endpoint meant to be called cookieless (a Mac curl / an agent) that self-authenticates with its OWN token (e.g. `NBHOF_UPLOAD_TOKEN`, `DRIVE_DOWNLOAD_TOKEN`) is UNREACHABLE — it 401s at the gate before its own token check — **unless its exact path is in `PUBLIC_EXACT`**. The NBHOF upload endpoint shipped live but unreachable for this reason; the build + two byte-QCs all missed it, and the served-confirm behavior-verify (firing the real unauthed POST) is what caught it.
+
+**How the gate decides (authz.py):** `PUBLIC_EXACT` is a **frozenset**, matched by **exact** `path in PUBLIC_EXACT` (authz.py ~:363/:408) — exact membership, NOT prefix, so adding one path exposes ONLY that path, no sibling. `PUBLIC_PREFIXES` is the prefix list. A machine endpoint belongs in `PUBLIC_EXACT` (precise), next to the existing precedents `/printing/api/drive/download` (:170) and `/printing/api/nbhof/print-file`. PUBLIC_EXACT membership also carries R1 deny-by-default coverage (see the :140 comment).
+
+**Why adding to PUBLIC_EXACT is NOT a weakening (when done right):** the carved-out endpoint must be **fail-closed on its own token** (unset/empty env OR wrong token → 403 before any read/write). That swaps the WRONG auth (owner cookie, which a machine can't send) for the RIGHT one (the machine token). Net protection is preserved, just relocated from cookie to token. This is the correct model for `feedback_owner_triggered_endpoint_uses_owner_cookie_not_token`'s mirror image: OWNER-browser actions use the cookie; MACHINE/script endpoints use a fail-closed token + PUBLIC_EXACT.
+
+**How to apply:** (1) building a new endpoint under /printing or /owner that a browser-with-owner-cookie calls → nothing extra (the gate auths it). (2) Building one a MACHINE calls cookieless → add its EXACT path to `PUBLIC_EXACT` AND make the handler fail-closed on its own token, or it ships unreachable. (3) QC/served-confirm MUST fire the real unauthed request: a `401 "auth required"` = the gate blocked it (not yet public / unreachable); a `403` from the handler = reachable AND still token-walled (correct). Checking only the handler's token logic is not enough — the gate sits in front. Related: [[feedback_verify_collection_and_live_pipe]], [[feedback_field_whitelist_strip_silent_inert]], [[feedback_owner_triggered_endpoint_uses_owner_cookie_not_token]], [[feedback_odoo_verify_content_not_status]].
