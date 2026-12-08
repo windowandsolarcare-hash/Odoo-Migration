@@ -1,0 +1,17 @@
+---
+name: project_command_calendar_shows_holds
+description: "Command Center calendar (static/owner/v2_command.html) now shows RESERVED/Submitted (draft) HOLD jobs as distinct ghost rows (LIVE 2026-12-07, blob 577744d0). ★ KEY non-obvious seam: /api/calendar_jobs ALREADY returns a separate top-level `holds` list (scheduler.holds_list_for_range) alongside `days`; to SHOW reserved jobs you read `holds` — NEVER widen the `days` Odoo domain (state in sale/done), or drafts leak into every .days-reading owner view (On-Schedule counts, Need-scheduling, Investigate, today bar) as if confirmed."
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: c357000c-2b48-423f-90ce-2e1b8f1f9669
+  modified: 2026-12-08T04:47:59.684Z
+---
+
+**What shipped (DJ-approved, LIVE 2026-12-07; v2_command.html blob 577744d0).** The owner Command Center month calendar used to draw only CONFIRMED jobs, so a day held by a reserved/Submitted (draft) job read as EMPTY (e.g. SO 275052, Kristin Acker, 8 AM Jan 27 — held in the scheduler but invisible). It now shows those holds as distinct ghost rows. Builder = Specialists; Lead byte-QC'd + served-confirmed firsthand.
+
+**★ The non-obvious seam — read `holds`, NEVER widen `days`.** `GET /owner/api/calendar_jobs` (LIVE copy in dashboard.py:`_build_calendar_jobs`, NOT the dead calendar.py twin) returns `{days, holds, today}`: `days` = confirmed jobs (`state in ['sale','done']`), and a SEPARATE top-level `holds` list = the draft reserves, built from the SAME `scheduler.holds_list_for_range` the on-schedule board + v2_calendar use. Holds are deliberately kept OUT of `days` so they can't pollute totals / pay / skipped math. ⇒ To surface reserved jobs on ANY calendar/board, read the `holds` list. **Do NOT "fix" an empty-looking day by adding drafts to the `days` query** — that leaks drafts into every `.days`-reading owner view (On-Schedule board counts, Need-scheduling bucket, Investigate, the today bar) as if they were confirmed. `/api/calendar_jobs` is owner-side ONLY (the customer portal, the /tech field app, and booking availability each use their own separate queries), so changing it can't leak customer-facing.
+
+**How it was done (reuse, mirrors v2_calendar._mergeHolds):** `loadCalMonth` now keeps `d.holds` via `_calMergeHolds` (per-PT-date key, `_min` sort, per-date REPLACE) into a SEPARATE `_calHoldsByDate` (`days=d.days` + its cache/return are byte-unchanged — `.days` not widened). Month grid: a day with holds gets `.cal-cell.has-hold` (dashed purple #8a63d2) + a `.hn` ghost badge, distinct from the firm `.n`/`.has` badge, so a held-only day no longer reads empty. `calDayTap` appends `ghost:true` rows from `_calHoldsByDate[dk]`, rendered by the EXISTING `jobCard` ghost branch (the "HELD" card, no confirmation strip/amount/gate) and tapped by the EXISTING `rowTap._holdSO` → opens the SO in v2_job.html; the kind/offer_state→label map mirrors `_loadOnExtras` so labels can't diverge. Header reads "N jobs · M held". Ghost rows are appended AFTER firm jobs (calendar firm rows carry no `_min` to interleave on) — accepted for v1.
+
+**How to apply:** to show reserved/held jobs on any owner calendar or board, consume the `holds` key of `/api/calendar_jobs` (or `scheduler.holds_list_for_range` directly) + the `jobCard` `ghost:true` style; never add draft/Submitted SOs to a `days`/confirmed-jobs query. Related: [[project_scheduling_proximity_morningfirst]], [[project_three_scheduling_engines]].
