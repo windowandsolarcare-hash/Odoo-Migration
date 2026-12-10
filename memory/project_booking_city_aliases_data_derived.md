@@ -1,12 +1,14 @@
 ---
 name: project_booking_city_aliases_data_derived
-description: "Booking page & scheduling now normalize nickname/community city strings to their real serviced city via CITY_ALIASES + service_city() in routers/owner/scheduler.py (right after CITY_WEEKDAYS). Aliases are DERIVED FROM REAL STORED ZIPs (shared-ZIP-with-exactly-one-serviced-city), never guessed from the name. KEY GOTCHA: our 'Sun City' = Riverside Sun City / Menifee (ZIP 92585, Hemet Tue run), NOT Sun City Palm Desert (~45mi away)."
+description: "Booking page & scheduling normalize nickname/community city strings to their real serviced city via CITY_ALIASES + service_city() in routers/owner/scheduler.py. Aliases DERIVED FROM REAL STORED ZIPs, never guessed from the name. ★ REFINED 2026-12-10: 'sun city' is AMBIGUOUS (both Riverside/Menifee 92585 AND Sun City Palm Desert 92211) — moved out of name-only CITY_ALIASES into zip-gated AMBIGUOUS_CITY_ZIP; service_city is now zip-aware. See project_service_city_zip_ambiguous."
 metadata:
   node_type: memory
   type: project
   originSessionId: c357000c-2b48-423f-90ce-2e1b8f1f9669
-  modified: 2026-12-09T00:49:44.746Z
+  modified: 2026-12-10T15:19:50.069Z
 ---
+
+**★ REFINED 2026-12-10 — see [[project_service_city_zip_ambiguous]] (supersedes the 'sun city'→Menifee-always behavior below).** The name-only `'sun city': 'Menifee'` alias misrouted a real Sun City PALM DESERT customer (Ellen Fix, 92211) ~90mi to Menifee. "Sun City" is AMBIGUOUS (exists in two service areas), so it was pulled OUT of the name-only `CITY_ALIASES` into a zip-gated `AMBIGUOUS_CITY_ZIP`, and `service_city(city, zip_code=None)` is now ZIP-aware (known zip wins; no/unknown zip → unchanged/flagged). The 4 unambiguous aliases below stay name-only. The lesson "derive from ZIP, never the name" STANDS — strengthened: an ambiguous NAME must resolve by zip at call time, not by a single stored sample (the 12-08 "all 92585" sweep was polluted by Ellen's property, itself mis-zipped 92585). Original 2026-12-08 note follows (historical).
 
 **Shipped 2026-12-08 (DJ approved). Fixes: booking page pre-filled a BLANK city + NO dates for customers whose stored city is a community/nickname that is not itself a serviced city (e.g. "Sun City").**
 
