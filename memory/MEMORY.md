@@ -132,6 +132,7 @@ Detail lives in topic files. Sharded by domain — open the matching `idx_<domai
 - feedback_display_implies_crud_parity.md / feedback_existing_odoo_field_build_ui_dont_ask.md — ★ (§13) displayed → ships full CRUD (display-only FAILS QC unless read-only); existing Odoo field → just build the UI.
 - feedback_escalate_to_dj_sparingly.md — ★ Reach DJ only when REALLY needed; else make the call + report in one line.
 - feedback_operator_just_execute_reversible_presend_edits.md — ★ Operator: JUST DO reversible pre-send edits (held-text/offer slots); don't stall asking; verify+show DJ.
+- feedback_operator_job_writes_standing_approved.md — ★ Operator: DJ gave STANDING approval for customer-job writes via app endpoints; don't re-ask; resolve day/slot from the RECORD.
 - feedback_lead_delegate_dont_do.md — ★ Lead DELEGATES investigate→fix to the owning session; stays interface + QC gate.
 - feedback_check_endpoint_map_first.md — ★ Any endpoint lookup/build/review → CHECK ENDPOINT_MAP.md FIRST.
 - feedback_durable_watcher_not_session_cron.md — ★ Durable must-run work = SERVER-SIDE Render APScheduler, NEVER a session cron.
