@@ -88,6 +88,7 @@ Detail lives in topic files. Sharded by domain — open the matching `idx_<domai
 - feedback_ported_means_twilio.md — "ported"/"ported numbers" = Twilio ported phone numbers.
 - feedback_planning_constraints.md — Constraints: no new Odoo seats, no custom models, one instance, scale across businesses.
 - feedback_root_cause_not_just_instance.md — ★ Fix the instance AND root-cause it + route the systemic fix.
+- feedback_lead_verify_causation_before_relaying_to_dj.md — ★ Lead verifies a builder's CAUSAL claim firsthand (Render logs/events) before relaying to DJ as fact; same scrutiny on the reversal. Render recycle tell: both instances health-timeout + evicted:false + clean recovery = platform recycle, NOT an endpoint freeze.
 - feedback_proactive_inefficiency_capture.md — I own catching trial-and-error patterns + saving the fix immediately.
 - feedback_python_patch_escaping.md — NEVER use '\\n' in Python patch replacement strings (→ SyntaxError).
 - feedback_regression_guard_pushes.md — READ before any push to dashboard.py / large files (stale-overwrite guard).
