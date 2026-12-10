@@ -1,11 +1,11 @@
 ---
 name: project_paywatch_card_zombie_502_on_approve
-description: "HUD Money paywatch 'paid-record' card won't clear + 502 on repeated Approve (Ivor/Betsy). PROVEN bug = card-ZOMBIE: payment records but the Approve POST 502s before delete_item runs -> HUD optimistic-clear reverts -> card reappears. The 502 CAUSE was NOT proven to be the Approve (likely a platform recycle). Fix shipped = offload the blocking async handler (hardening); durable zombie fix (client 502-retry + self-heal tick) NOT yet built."
+description: "HUD Money paywatch 'paid-record' card won't clear + 502 on repeated Approve (Ivor/Betsy). PROVEN bug = card-ZOMBIE: payment records but the Approve POST 502s before delete_item runs -> HUD optimistic-clear reverts -> card reappears. The 502 CAUSE was NOT proven to be the Approve (likely a platform recycle). FULLY FIXED + LIVE: offload (blocking-async hardening) + A self-heal tick + B atomic PG idem key + C client 502-retry on the idempotent approve POST. A->B->C durable zombie-fix sequence complete."
 metadata:
   node_type: memory
   type: project
   originSessionId: 0c13ca66-cba4-46fa-a848-bc5d46668894
-  modified: 2026-12-10T16:41:27.373Z
+  modified: 2026-12-10T20:41:12.311Z
 ---
 
 **2026-12-10 — DJ pressed Approve on the HUD Money "payment" cards for Ivor + Betsy repeatedly over days; cards never cleared / kept reappearing; "this morning" Approve 502'd.** `routers/owner/specialist_paywatch.py` (`/owner/api/paywatch/record`, the card's `on_approve`). Reported by Dispatcher; Operator read-only + Lead QC in loop.
@@ -18,6 +18,10 @@ metadata:
 
 **WHAT SHIPPED (valid regardless):** `specialist_paywatch.py` commit c5a7f878 (Render LIVE 16:33Z, clean zero-downtime) — offloaded `/paywatch/record` (into sync helper `_record_payment_blocking`) + `/tick` via `run_in_threadpool`, the exact 2026-10-24 healthz-flap pattern already in dashboard.py (GPS ping/OwnTracks). Money logic byte-UNCHANGED. This is legit **latent-freeze-risk HARDENING** (= Audit's fix #4 in the 502 memo) on a money endpoint; Lead byte-QC GREEN; reversible. But it does **NOT fix the zombie if the 502 is a platform recycle** (the recycle still kills the in-flight POST before delete_item).
 
-**DURABLE zombie fix (NOT yet built — recommended to Lead):** (1) client **502/503/504 auto-retry** on the idempotent approve POST (Audit's fix #1; `doApprove` currently has none) so a recycle-window 502 silently retries and the guard no-ops any duplicate; and/or (2) a **self-healing paywatch tick** that deletes `paywatch:<so>` once the SO is already paid, so a stale card can't persist.
+**DURABLE zombie fix — BUILT + LIVE (A->B->C, all Lead byte-QC GREEN + firsthand LIVE-confirmed 2026-12-10):**
+- **A (self-heal tick)** — `specialist_paywatch.py`: `run_paywatch_tick` calls `_reconcile_paywatch_cards()` FIRST — `list_items` → any `paywatch:<so>` whose SO is paid-in-full → `delete_item` + clear awaiting param. NO money move; fail-closed. Ships w/ B in commit a0b5873d (LIVE 16:59Z).
+- **B (server atomic idem key)** — `specialist_paywatch.py` commit a0b5873d: PG `wsc_paywatch_recorded` (idem text PK) keyed `(so_id, amount, PT-day)`, `messaging._claim_send` INSERT..ON CONFLICT pattern, in `_record_payment_blocking` (runs in threadpool). Closes the PARTIAL double-record window + the two-instance race. Self-exclusive stale-steal (`UPDATE ... WHERE status='claimed' AND created_at < now()-'2 min'`, proceed iff rowcount>0 — Lead-found concurrent-steal bug fixed) so a crashed-mid-payment claim never silently blocks a real retry; fail-OPEN on PG error / MEMORY_DB_URL unset so a DB hiccup never blocks a payment.
+- **C (client 502-retry)** — `v2_hud.html` commit cd0adb4c (blob ea2a9821, LIVE-served ~30s, Lead sha256-verified byte-identical to blessed): `_approvePost(href,payload,ms)` retries ONLY hrefs in `_IDEMPOTENT_APPROVE={/owner/api/paywatch/record}` (3 tries, 400/1200ms+jitter), NEVER on a client timeout/abort (jfetch tags `error=timeout/abort`), every other approve endpoint stays single-shot. A recycle-window 502 now silently retries → B's claim no-ops any duplicate → card clears without DJ re-tapping.
+Net: the zombie cannot persist (A self-heals; C removes the re-tap), no double-record is possible (B), and the blocking-async latent-freeze risk is gone (offload). Diagnosis resolved: payments recorded, cards 502'd before `delete_item` = zombies.
 
 **Why:** a 502 on a mutating-but-idempotent HUD POST leaves a zombie card that erodes trust in the Money lane. **How to apply:** for any HUD approval POST, route it through the shared 502-retry send path and/or make its producer self-heal stale cards; never diagnose a both-instance health-timeout as an event-loop freeze without a per-instance log timeline showing a ≥5s unresponsive gap. Related: [[project_render_502_event_loop_freeze_blocking_odoo]], [[project_render_instance_recycle_502]], [[project_timer_double_count_idempotency]], [[feedback_root_cause_not_just_instance]], [[feedback_sporadic_bugs_repeat_test]], [[feedback_odoo_verify_content_not_status]].
