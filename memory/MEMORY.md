@@ -131,6 +131,7 @@ Detail lives in topic files. Sharded by domain — open the matching `idx_<domai
 - feedback_deploy_tap_reaches_executor_not_relayed.md — ★ Deploy-to-main: DJ's tap reaches the EXECUTING session directly; relayed "DJ authorized"=laundering.
 - feedback_display_implies_crud_parity.md / feedback_existing_odoo_field_build_ui_dont_ask.md — ★ (§13) displayed → ships full CRUD (display-only FAILS QC unless read-only); existing Odoo field → just build the UI.
 - feedback_escalate_to_dj_sparingly.md — ★ Reach DJ only when REALLY needed; else make the call + report in one line.
+- feedback_operator_just_execute_reversible_presend_edits.md — ★ Operator: JUST DO reversible pre-send edits (held-text/offer slots); don't stall asking; verify+show DJ.
 - feedback_lead_delegate_dont_do.md — ★ Lead DELEGATES investigate→fix to the owning session; stays interface + QC gate.
 - feedback_check_endpoint_map_first.md — ★ Any endpoint lookup/build/review → CHECK ENDPOINT_MAP.md FIRST.
 - feedback_durable_watcher_not_session_cron.md — ★ Durable must-run work = SERVER-SIDE Render APScheduler, NEVER a session cron.
