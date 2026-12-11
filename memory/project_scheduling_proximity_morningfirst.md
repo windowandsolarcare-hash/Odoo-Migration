@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: c357000c-2b48-423f-90ce-2e1b8f1f9669
-  modified: 2026-12-08T05:00:54.455Z
+  modified: 2026-12-11T17:39:48.813Z
 ---
 
 **What shipped (DJ-approved SCHEDULING_PROXIMITY_PLAN.md; LIVE IN SHADOW 2026-12-07).** The booking offer-day logic moved from "each city is locked to fixed weekdays (`CITY_WEEKDAYS`)" to a proximity + morning-first policy living in the ONE canonical place (`routers/owner/scheduler.py`). Builder = Specialists; Lead byte-QC'd the whole chain firsthand + served-confirmed.
@@ -21,7 +21,7 @@ metadata:
 **The switch — `SCHED_UNIFIED` via `sched_shadow.mode()` (sched_shadow.py:35, default 'shadow'):** `_rank_days_at`'s return is captured as `_legacy`; then: **off** = return legacy (no-op); **shadow** = compute the new set in a DAEMON BACKGROUND THREAD (`_day_cache=None`, zero added latency), log new-vs-old + the skip/shift reasons to logger **`wsc.sched.proximity`** (`ev:prox_shadow`), and RETURN legacy (zero customer change); **on** = return the new set (synchronous; falls through to legacy if the new policy errors/has no day). ★ `SCHED_UNIFIED` is a SHARED flag — it ALSO governs the pre-existing engine-A/B unification shadow, so flipping it to `on` flips BOTH at once.
 
 **★ FLIP-GATE — clear ALL before flipping `SCHED_UNIFIED=on` (none block shadow):**
-1. New options expose `near_drive_min`; legacy options expose `near_mi`. Alias `near_mi` into the new options (safest) OR confirm no surface renders `near_mi`, before the flip.
+1. ✅ DONE (deployed 2026-12-11, Lead byte-QC blessed, scheduler.py blob fdf44d61): `_rank_days_new`'s `_clean()` now ALSO emits `near_mi` mirroring `near_drive_min`, so the field never goes None/inert on flip. **BUT a FLIP-TIME companion hunk is REQUIRED and must ride IN THE SAME on-flip deploy (NOT before — today legacy `near_mi` is real MILES, relabeling now would mislabel live):** `near_mi` carries drive-MINUTES in the new engine, but two live surfaces render it as "mi" — relabel both to "min" AT flip: (a) `routers/owner/specialist_reschedule.py:398` `' · '+o.near_mi+'mi'` → `'min'`; (b) `static/owner/v2_reactivation.html:718` `(+o.min_dist).toFixed(1)+' mi)'` → `' min)'` (min_dist = near_mi). (`static/owner/_archive_v1/reactivation.html:1322` is DEAD — skip.) Re-stage these fresh against live at flip-time (don't hold a stale blob).
 2. COMBINED FLIP (shared flag): the pre-flip review must cover BOTH the existing landing stats AND the new `wsc.sched.proximity` logs.
 3. Live-shadow spawns a background thread doing ~window_days `build_day_plan` Odoo reads per ranking call — WATCH Odoo 429s during the soak; add sampling/throttle if noisy.
 
