@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: c357000c-2b48-423f-90ce-2e1b8f1f9669
-  modified: 2026-12-16T19:39:03.452Z
+  modified: 2026-12-16T19:50:43.746Z
 ---
 
 **Symptom:** DJ's HUD shows empty — `/owner/api/feed/live_list` returns `ok:true, total:0` — while `/owner/api/feed/list` (the raw store) still has all cards. Data is intact; only the ASSEMBLED HUD view is blank. Intermittent. Diagnosed 2026-12-16 (Lead + Specialists).
@@ -37,3 +37,5 @@ metadata:
 - **`print()` lands in Render app logs; `logging.info` is SUPPRESSED on this service** (a `DATEORDER_TRACE` logging.info line never appeared). Use `print()` for live diagnostics here. See [[feedback_compile_gate_before_push]] context.
 - Pinned cards (`_load_pins`) are applied INSIDE the build (the pin branch runs on assembled items) → if the build throws, a pinned card never renders either, so **re-pinning is not a workaround** for a blank HUD; a bust/refresh can also RE-TRIGGER the throw. Fix the build first, then refresh/pin.
 - Operational: rapid pin/bust reads during a deploy cold-start window made an intermittent blank look permanently "stuck" — distinguish cached-empty (poison) from re-derived-empty (throw) via a settled read on a fresh instance.
+
+**★ KNOWN RESIDUAL + FOLLOW-UP (open as of 2026-12-16, after the three fixes):** the assembled build for `_ck=(False,True)` (what the HUD page reads, `live_list?include_snoozed=1`) does NOT reliably cache — it's too slow to beat the 8s cold-cap (16 producers × Odoo + base + first_seen, and `include_snoozed=True` pulls MORE rows), and the 8s TTL means even a completed build goes stale fast, so **the raw-list fallback is now the DE-FACTO serving path** (not the rare net it was designed as). Net: the HUD shows all cards but **UNGROUPED** (grouping is skipped in the fallback). NOT a prewarm `_ck` mismatch — prewarm warms exactly `(False,True)` at `main.py:878` (+ `(False,False)` for the badge/banner at :879, which is lighter → why the badge/banner look fine). A `_pin_partition` helper (blob 046a712d / commit 8e64833f) now tags pins in BOTH the assembled build AND the fallback, so DJ's top-lane pins survive even in the fallback. FOLLOW-UP (calm session, NOT during live use — any live build-timing re-loads Odoo): (a) add a temp success-breadcrumb at `_assemble_live_build`'s cache-write to confirm if/when it completes + time it; (b) QUICK win = raise `_LIVE_COLD_CAP` + `_LIVE_TTL`; (c) REAL cure = cut per-build Odoo cost (cache producers / batch reads) = **Phase-B** (ties to [[project_deploy_coldstart_first_open_loading]]'s prewarm-inbox candidate). PARKED unblessed: grouping-in-fallback at `C:/Users/dj/_stage_offer_fix/feed_fallback_grouping_NEXTSESSION_unblessed.py` — bundle with the caching-root fix, or moot if that makes the fallback rare again.
