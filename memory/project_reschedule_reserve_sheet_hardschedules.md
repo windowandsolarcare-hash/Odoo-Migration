@@ -5,12 +5,15 @@ metadata:
   node_type: memory
   type: project
   originSessionId: c357000c-2b48-423f-90ce-2e1b8f1f9669
-  modified: 2026-12-16T17:15:14.367Z
+  modified: 2026-12-16T17:41:35.311Z
 ---
 
 The Command Center "🔁 Reschedule / Reserve" sheet has exactly ONE button and it HARD-schedules — the word "Reserve" in the title is a UX trap. Verified firsthand 2026-12-16 (Lead) during the Jim Leal SO 264991 trace; code traced by Specialists.
 
-**What the sheet actually does** (static/owner/v2_command.html:369 title, :1495 submit → POST `/api/schedule/reschedule`):
+**★ WHICH sheet is LIVE (dead-twin trap, verified firsthand 2026-12-16):** the reschedule sheet DJ actually uses is on the **job-detail screen `static/owner/v2_job.html`** (sheet markup ~:808, title :809) driven by **`static/owner/_job_detail_panel.js`** (`openJobRsModal` title ternary ~:36, `submitJobRs` POST → `/api/schedule/reschedule` ~:98). Confirmed by the Dec 14 log: DJ loaded `v2_job.html?open_so=17671` (Jim) right before the reschedule POST fired. The identical-looking sheet in `v2_command.html:369` (`openReschedule`) is a **DEAD TWIN** — `openReschedule` is definition-only (:1451), no live caller (archived caller in `_archive_v1/schedule_hub.html`); editing it changes nothing DJ sees. The `field.html` (/tech/field) and `v2_customers.html` sheets title just "🔁 Reschedule" (no "Reserve") — different audience, not the mislabel.
+- The live sheet serves THREE modes via the ternary: dup ("📅 Next visit" → `/api/duplicate_job`), set-time (preDate → "🔁 Set the time" → reschedule), and plain ("🔁 Reschedule / Reserve" → reschedule). Only the PLAIN mode is the mislabel to fix.
+
+**What the hard-book does** (`submitJobRs` → POST `/api/schedule/reschedule`):
 - Endpoint `routers/owner/scheduler.py:1662` → `schedule_odoo_so(so_id, dt_pt, set_status=promote)`.
 - `promote = cur_status.lower() in ('', 'submitted', 'postponed')` — so a maintenance "next job" still sitting as **Submitted** gets promoted.
 - `schedule_odoo_so` (scheduler.py:~1209): if SO state in draft/sent → `action_confirm` (draft→"sale"), writes `date_order`, and if `set_status` → stamps `x_studio_x_studio_workiz_status='Scheduled'`.
