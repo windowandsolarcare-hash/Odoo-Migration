@@ -5,10 +5,12 @@ metadata:
   node_type: memory
   type: project
   originSessionId: c357000c-2b48-423f-90ce-2e1b8f1f9669
-  modified: 2026-12-16T19:50:43.746Z
+  modified: 2026-12-16T21:53:53.986Z
 ---
 
 **Symptom:** DJ's HUD shows empty — `/owner/api/feed/live_list` returns `ok:true, total:0` — while `/owner/api/feed/list` (the raw store) still has all cards. Data is intact; only the ASSEMBLED HUD view is blank. Intermittent. Diagnosed 2026-12-16 (Lead + Specialists).
+
+**★ VALUES UPDATED 2026-12-16 (Bundle A Odoo-rate-relief, live commit 5aaa908c) — read the numbers below as PRE-Bundle-A:** `_LIVE_TTL` was raised **8.0 → 45.0s** (feed.py) and the prewarm periodic cadence **150 → 300s** (main.py) to cut the Odoo `config_parameter` blob-tax RPC rate (idle ~42→~21 RPC/min; the 30s needsyou-banner poll now HITS the 45s cache instead of kicking a ~17-rpc build every tick). So the "8s cold-cap goes stale fast / rebuilds constantly" dynamic described below is the PRE-Bundle-A behavior; the cold-cap + guards are unchanged, only the TTL/cadence numbers moved. Parked rate follow-ons (Lead-ordered, specs TBD, NOT started): (1) payment-path idempotency [[project_payment_path_no_timeout_502_donna]] — money-safety, leads; (2) L3 = in-process get_param TTL cache in shared.py; (3) L4 = bulk-read remaining per-item get_param. Also parked unshipped: SK = dropping the prewarm (False,False) single-key warm (held on CLAUDE.md rule-10, needs DJ's explicit OK). See [[project_mirror_crlf_live_lf_stage_from_live]] for the staging gotcha hit on this ship.
 
 **★ THE DECISIVE DIAGNOSTIC TELL:** `live_list` returns **`ok:true, total:0`** (not `ok:false`/HTTP 500). The endpoint has a try/except that returns 500 on a throw, so a 200+empty means the build **RETURNED empty, it did NOT throw**. That splits the causes: 500 = an assembly/producer THROW; 200+total:0 = the SWR served an empty/stale build (slow or stuck). Check this FIRST — it tells you which of the three causes you're looking at and stops you chasing a throw that isn't happening (burned ~an hour on 2026-12-16 theorizing throws before noticing it was ok:true).
 
