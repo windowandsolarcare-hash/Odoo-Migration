@@ -151,6 +151,7 @@ Detail lives in topic files. Sharded by domain — open the matching `idx_<domai
 - feedback_plain_english_no_jargon_dropchatter.md — ★ NEVER narrate money-check/deploy gates to DJ; plain English.
 - feedback_token_budget_fleet.md — ★ DJ near weekly limit: no ack msgs, peer msgs ≤5 lines, idle sessions silent.
 - feedback_deploy_cadence.md — ★ Deploy ~every 3h (event-driven); live-ops blockers EXPEDITE.
+- feedback_no_quiet_window_ask_ship_on_qc.md — ★ NEVER ask DJ to leave the app / wait for a quiet window; ship QC'd items on own timing + report live (DJ 2026-12-16).
 - feedback_lazy_on_demand_not_prefetch.md — ★ Never speculatively prefetch; load on open; cache-first only where an on-tap wait is unacceptable.
 - feedback_no_idle_with_unblocked_work.md — ★ Never idle while UNBLOCKED work is undone; idle only when blocked on DJ.
 - feedback_builders_dont_sequence_or_defer.md — ★ Builders NEVER decide sequencing/pacing. Pacing = Lead/Dispatcher/DJ.
@@ -165,3 +166,4 @@ Detail lives in topic files. Sharded by domain — open the matching `idx_<domai
 - feedback_summaries_tie_back_to_problem.md — ★ Every update/picker opens with the PROBLEM in one plain sentence; no coined labels.
 - feedback_drift_gets_a_bootpack_rule.md — ★ Every drift → one-line rule in the role's boot pack; multi-role → AGENT_MAIL first, then nudge.
 - project_target_100_plan_token_efficiency.md — DJ on $100 plan: state token cost/ceiling for everything built; keep Lead context lean.
+- feedback_dj_no_quiet_window_asks.md — ★ Never ask DJ to leave the app / wait for a quiet window for deploys; ship on QC, just report.
