@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: c357000c-2b48-423f-90ce-2e1b8f1f9669
-  modified: 2026-12-16T17:12:40.918Z
+  modified: 2026-12-16T17:15:14.367Z
 ---
 
 The Command Center "🔁 Reschedule / Reserve" sheet has exactly ONE button and it HARD-schedules — the word "Reserve" in the title is a UX trap. Verified firsthand 2026-12-16 (Lead) during the Jim Leal SO 264991 trace; code traced by Specialists.
@@ -25,6 +25,7 @@ The Command Center "🔁 Reschedule / Reserve" sheet has exactly ONE button and 
 **Authoritative CONFIRMED vs AWAITING badge logic** (scheduler.py `api_sched_states`, :1575-1635) — use THIS, never a "confirm text was sent" proxy:
 - **CONFIRMED (green badge)** = so_id has a non-empty `wsc.reminders.confirmed.<so>` OR `wsc.maint.confirmed.<so>` ir.config_parameter (customer replied YES, or booked via branded page). BOTH keys must be read — a maint-only confirm once rendered "NOT SENT" because the list read only the reminders key (DJ-hit bug 2026-09-08).
 - **AWAITING (amber "SENT — NO REPLY")** = so_id in `wsc.reminders.awaiting` OR `wsc.maint.advance.awaiting` map, AND **not** in the confirmed set. reminders.py clears the awaiting entry the moment a YES lands.
-- **QC lesson:** counting "a confirm/offer text was sent" (e.g. `[confirm_offer]` in Odoo chatter) is NOT the unconfirmed list — it never subtracts customers who later confirmed. It over-counts. The true live-unconfirmed list = awaiting-minus-confirmed, which is exactly the amber strips DJ already sees on his Command Center. See [[feedback_lead_verify_causation_before_relaying_to_dj]] and [[feedback_reconcile_approval_scope_to_live_data]] — CODE-verify ≠ DATA-premise-verify.
+- **QC lesson:** counting "a confirm/offer text was sent" (e.g. `[confirm_offer]` in Odoo chatter) is NOT the unconfirmed list — it never subtracts customers who later confirmed. It over-counts (burned 2026-12-16: a "5 unconfirmed" list wrongly included a customer who'd confirmed that morning; the bad pull also used a dead legacy key `wsc.confirm.<so>` that returns False for everyone instead of `wsc.reminders.confirmed`). The true live-unconfirmed list = awaiting-minus-confirmed, which is exactly the amber strips DJ already sees on his Command Center.
+- **★ The awaiting store CANNOT represent "scheduled + texted + replied-but-not-a-yes."** reminders.py clears the awaiting entry on ANY inbound reply, not just a YES. So a customer who replies "out of town until Dec 22" (Jim Leal, 2026-12-16) drops OUT of awaiting without ever being confirmed — he shows in neither the green-confirmed set nor the amber-awaiting set, yet his slot is still live on the schedule. There is no stored state for this, which is why a stuck customer like Jim surfaces nowhere automatically. This is the same gap as the hold-vs-booked one and should be fixed with it. See [[feedback_lead_verify_causation_before_relaying_to_dj]] and [[feedback_reconcile_approval_scope_to_live_data]] — CODE-verify ≠ DATA-premise-verify.
 
 "You're due"/"it's about time for your windows" = the **maintenance-due** reminder wording (reminders.py), reworded by the AI helper — NOT reactivation (that's lapsed/graveyard only).
