@@ -127,6 +127,8 @@ Detail lives in topic files. Sharded by domain — open the matching `idx_<domai
 - feedback_no_ai_offered_dates_use_link.md — ★ (§10) NO AI text offers an OPEN date in free text — offers via a booking LINK (slot HELD).
 - feedback_no_inventing_customer_lines_hud_confirm.md — ★ (§9) NEVER invent customer lines; changes AUTO-QUEUE a HUD confirm → Approve opens thread PRE-FILLED, DJ sends.
 - feedback_never_gate_text_on_ok_to_text.md — ★ ok_to_text is NOT a texting gate; never flag/warn/hold a text or card on it. ONLY no-text rule = customer's explicit Do-Not-Contact (x_studio_x_studio_activelead).
+- feedback_acknowledgement_means_the_maint_headsup_flow.md — ★ "acknowledgement" = the Stage-0 maint HEADS-UP FLOW (📩 Send acknowledgement button / /api/maint/advance/send; add-to-calendar + "I'll be there"), NEVER a free-text note. "Confirmation" = separate Stage-1 ~3-4 days out.
+- feedback_state_odoo_call_budget_before_ship.md — ★ Before shipping any screen, state its Odoo call count/open + idle load; meet the per-screen budget (≤3 calls/open, 0 if from the synced copy); count TOTAL fleet load (× instances × cadence), not one request. See ODOO_CALL_BUDGET_AND_ARCHITECTURE.md.
 - feedback_dj_deploy_control_stage_and_trigger.md — ★ DEPLOY: builders BUILD+STAGE (QC'd, not merged); DJ tap triggers; Dispatcher keeps the board.
 - feedback_picker_plain_english_synopsis.md — ★ AUTO-DEPLOY (2026-10-13): code ships on Lead byte-QC, no DJ tap (customer sends still DJ-reviewed).
 - feedback_money_adjacent_staging_risk_calibrated.md — ★ Money-adjacent is RISK-CALIBRATED: SEND-to-customer/MOVE-money → dual-GREEN BEFORE merge; inert/reversible price-write → may ride auto-deploy-on-QC if QC is prompt (finding = fix-forward).
