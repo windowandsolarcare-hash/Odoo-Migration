@@ -126,6 +126,7 @@ Detail lives in topic files. Sharded by domain — open the matching `idx_<domai
 - feedback_dan_requested_cards_top_pinned_lane.md — ★ A card Dan ASKS for → TOP pinned lane (single, immediate, drops when actioned); system-generated cards stay in the feed.
 - feedback_no_ai_offered_dates_use_link.md — ★ (§10) NO AI text offers an OPEN date in free text — offers via a booking LINK (slot HELD).
 - feedback_no_inventing_customer_lines_hud_confirm.md — ★ (§9) NEVER invent customer lines; changes AUTO-QUEUE a HUD confirm → Approve opens thread PRE-FILLED, DJ sends.
+- feedback_never_gate_text_on_ok_to_text.md — ★ ok_to_text is NOT a texting gate; never flag/warn/hold a text or card on it. ONLY no-text rule = customer's explicit Do-Not-Contact (x_studio_x_studio_activelead).
 - feedback_dj_deploy_control_stage_and_trigger.md — ★ DEPLOY: builders BUILD+STAGE (QC'd, not merged); DJ tap triggers; Dispatcher keeps the board.
 - feedback_picker_plain_english_synopsis.md — ★ AUTO-DEPLOY (2026-10-13): code ships on Lead byte-QC, no DJ tap (customer sends still DJ-reviewed).
 - feedback_money_adjacent_staging_risk_calibrated.md — ★ Money-adjacent is RISK-CALIBRATED: SEND-to-customer/MOVE-money → dual-GREEN BEFORE merge; inert/reversible price-write → may ride auto-deploy-on-QC if QC is prompt (finding = fix-forward).
@@ -167,3 +168,5 @@ Detail lives in topic files. Sharded by domain — open the matching `idx_<domai
 - feedback_drift_gets_a_bootpack_rule.md — ★ Every drift → one-line rule in the role's boot pack; multi-role → AGENT_MAIL first, then nudge.
 - project_target_100_plan_token_efficiency.md — DJ on $100 plan: state token cost/ceiling for everything built; keep Lead context lean.
 - feedback_dj_no_quiet_window_asks.md — ★ Never ask DJ to leave the app / wait for a quiet window for deploys; ship on QC, just report.
+- feedback_dj_approve_once_then_execute.md — ★ Approval once BEFORE a change; after approval execute with no re-asks; never assume answers on major items; never re-ask settled ones.
+- feedback_ok_to_text_is_not_a_gate.md — ★ "ok-to-text" is NOT a gate; never flag/hold texts for it; only honor customer do-not-text (DJ 2026-12-20).
