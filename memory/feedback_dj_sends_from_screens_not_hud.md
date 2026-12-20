@@ -5,13 +5,13 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 50c3f0f1-7139-4225-841d-cfe0e4699b31
-  modified: 2026-12-20T23:36:58.851Z
+  modified: 2026-12-20T23:40:11.398Z
 ---
 
 DJ (2026-12-20): "I'm done with the huds. Until we straighten that out someday... I am taking the confirmations myself. I'm running it through the screens myself because I don't trust the Hud anymore." Supersedes the earlier "customer texts ALWAYS via my HUD" until he says the HUD is trusted again.
 
 **Why:** HUD cards failed repeatedly (blank feed, dead card links, frozen snapshot, cards missing or duplicated). He lost trust and now uses the job screen's own Send confirmation / Send acknowledgement buttons.
 
-**PREFERRED METHOD (DJ 2026-12-20, "that worked really well... let's use this in the future"):** for any customer text, give DJ a DIRECT THREAD LINK with the text pre-filled: `https://wsc-field-assistant.onrender.com/static/owner/v2_inbox.html?open=<conv id>&draft=<url-encoded text>`. It opens the customer's thread with the draft in the box; DJ reads it, edits if needed, and taps Send himself. Much faster than the HUD. Text = DJ's own words or the app's approved template (never invent lines); the link sends nothing.
+**PREFERRED METHOD (DJ 2026-12-20, "that worked really well... let's use this in the future"):** for any customer text, give DJ a DIRECT THREAD LINK with the text pre-filled: `https://wsc-field-assistant.onrender.com/static/owner/v2_inbox.html?open=<PARTNER id (customer), not a conversation id; Lead-verified 2026-12-20>&draft=<url-encoded text>`. It opens the customer's thread with the draft in the box; DJ reads it, edits if needed, and taps Send himself. Much faster than the HUD. Text = DJ's own words or the app's approved template (never invent lines); the link sends nothing.
 
 **How to apply:** Don't build new HUD text cards for customers; point DJ to the job/thread screen buttons. Never send a customer text yourself. When DJ says an item is done (e.g. "they were done"), it is CLOSED: do not report, correct or ask about it again, and don't say the customer's name. Work one open person at a time. See [[feedback_dj_approve_once_then_execute]].
