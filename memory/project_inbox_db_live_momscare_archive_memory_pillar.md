@@ -5,8 +5,14 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 4e67b763-0811-48ad-9309-a03b9da13378
-  modified: 2026-12-18T16:03:43.145Z
+  modified: 2026-12-20T23:21:45.114Z
 ---
+
+★★ CORRECTION (2026-12-20, proven firsthand via a store-probe endpoint) — THIS MEMORY'S PREMISE IS WRONG. The LIVE inbox store is NOT PG/momscare-db. `sms_store.pg_on()` is **False app-wide** because `SMS_DB_URL` is set-but-EMPTY (key present, blank value), so the app reads/writes the **Odoo `ir.config_parameter` store** (`wsc.sms.conv.<norm>`) as the live store. The PG instances are a STAGED-BUT-NEVER-FLIPPED cutover: `SMS_DB_URL_MIGRATE` connects (momscare-db, ~257 convs seeded) but `SMS_DB_URL` was never populated, so PG never went live (momscare + wsc-memory-pillar are both migrate/archive targets, NOT the live store). To read the live inbox: query the Odoo config-param `wsc.sms.conv.<norm>` (odoo_rpc get_param) — reachable; do NOT chase momscare-db. Completing OR formally retiring the PG cutover is the Stage-2 SMS-store cure.
+
+★ Related incident (2026-12-20): a VIEW endpoint `inbox_thread_by_partner` (sms.py) RE-SEED-CLOBBERED convs — on a transient-empty read (`_merge_partner_thread` None + `_conv_get` falsy) it treated a live customer as "never texted", rebuilt from `_conv_new_backfilled` (imported-history-only), and `_conv_set`-overwrote the live conv (Bonnie 4065398650 lost her Dec inbounds). GUARD shipped (commit 945cfb6b): never persist a re-seeded conv from a view (conv_set only for an EXISTING conv). Recovery tooling added (all owner/CRON_SECRET-gated, read-only except recover_append): `/owner/api/inbox/store_probe` (H1-vs-H2 fork, secret-free bools/counts), `/owner/api/inbox/reverted_scan` (PG-vs-frozen-param, moot now pg_on=False), `/owner/api/inbox/twilio_diff` (PARKED build), `/owner/api/inbox/recover_append` (append-only + idempotent + dry-run, content caller-supplied — used to restore Bonnie). See [[project_two_odoo_rpc_modules_and_hud_serve_path]].
+
+(The below was written 2026-12-18 BEFORE the store-probe; keep for history but it mislabels PG as live — trust the correction above.)
 
 The inbox (`sms_conversations`, `sms_thread_cache`) table exists in BOTH Render Postgres instances, which is a trap:
 
