@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 4e67b763-0811-48ad-9309-a03b9da13378
-  modified: 2026-12-21T16:21:46.917Z
+  modified: 2026-12-21T16:32:07.080Z
 ---
 
 The customer SELF-SCHEDULE page (`/book/sched/<token>`, booking.py `_SCHED_HTML` + `sched_days`/`sched_confirm`) had a latent double-booking bug — found by Dispatcher, verified firsthand by Lead, fixed + deployed 2026-12-21 (scheduler.py commit 1f2ba589, booking.py d30d0c9f).
@@ -17,7 +17,7 @@ Latent only (0 `wsc.sched.moved.*` recorded) — no customer had tapped "pick a 
 
 **Fix pattern (the correct way to offer + book a real slot):**
 - OFFER: `_open_dates_for_city` already computes duration-aware `free` start minutes per day via `_free_slots_dur` but discarded them. Now it exposes additive `am_start`/`pm_start` (earliest free AM/PM minute, gated on the post-flip am_free/pm_free), and `sched_days` offers a real Morning/Afternoon button per day carrying the true start. Zero extra Odoo calls (reuses the batch `_open_dates_for_city` already fetched).
-- CONFIRM (MOVE only): before `_sched_book`, re-validate via `availability_for_day(date, None, None, exclude_so_id=so_id, new_dur=<SO true len>)`; if the tapped minute isn't in the live free list, book the next real open slot that day (same half first) or soft-fail. Fail-OPEN on a transient engine exception (never dead-end a legit booking; the chokepoint still guards Done/invoiced/past). Confirming the already-proposed slot (moved=False) needs no recheck (introduces no new slot).
+- CONFIRM (MOVE only): before `_sched_book`, re-validate via `availability_for_day(date, None, None, exclude_so_id=so_id, new_dur=<SO true len>)`. If the tapped minute isn't in the live free list (slot filled OR whole day full) → **REFUSE, never silently substitute another slot** (a morning-only customer must not be moved to an afternoon they can't make — DJ 2026-12-21, commit 353d7c2b): return `{ok:False, retry:True, error:'That time was just taken — here are the latest open times.'}`; the client `book()` then calls `showDays(error)` to re-fetch FRESH real times for a clean re-pick. Fail-OPEN on a transient engine EXCEPTION only (books the tapped time; the chokepoint still guards Done/invoiced/past). Confirming the already-proposed slot (moved=False) needs no recheck (introduces no new slot). (Initial 2026-12-21 ship booked the next open slot same-half; refined same day to refuse-on-race per DJ.)
 
 **Which availability engine to use (important):**
 - `availability_for_day` / `build_day_plan` (scheduler.py) = the hold-aware + duration-aware + day-off-aware engine; folds `held_intervals_for_day` (offers + draft maint reserves) and supports `exclude_so_id` (so the SO being moved never blocks itself). USE THIS to revalidate a booking.
