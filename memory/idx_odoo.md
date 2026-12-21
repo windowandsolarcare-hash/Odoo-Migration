@@ -1,5 +1,7 @@
 # Odoo quirks & fields — memory index
 
+- [project_odoo_sale_draft_needs_cancel_first.md](project_odoo_sale_draft_needs_cancel_first.md) — ★ action_draft is a NO-OP on a confirmed (state='sale') order — sale→draft needs action_cancel FIRST (canonical: brain.py:514-517 cancel→draft→confirm). return_to_hold dropped the cancel (reuse-simplification) → Lisa 17707 stuck sale+Submitted. ALWAYS re-read state after a transition RPC (can silently no-op); byte-QC won't catch it → happy-path RUN state-change endpoints before live. Stuck signature: (sale, Submitted).
+
 - [project_resolve_pid_formatted_phone.md](project_resolve_pid_formatted_phone.md) — ★ Odoo `['phone','like','<bare 10 digits>']` is a %substring% match that MISSES formatted stored phones ((818) 324-3749, 760-458-9647 — ~20/1613). Resolve phone→partner on the NORMALIZED value (last-4 candidate fetch + Python `_norm_phone`==). Caused Gordon's "No customer on file"; fixed followups._resolve_pid (c310dd53).
 
 - [project_accept_to_job_amount_override.md](project_accept_to_job_amount_override.md) — accept_to_job_core (quotes.py) now takes optional amount_override (agreed/rounded price on accept, parity w/ send_quote) by REUSING brain._apply_quote_override; honors refusal; single-windows-line only (add-ons refuse). ★ x_studio_x_studio_pricing_snapshot is a TEXT memo, NOT the quote amount — job carries the number via the windows line price_unit→amount_total, never a snapshot write. Commits ca1c9d52 / 1e604df7 / a16ae471.
