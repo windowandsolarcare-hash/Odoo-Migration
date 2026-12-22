@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 4e67b763-0811-48ad-9309-a03b9da13378
-  modified: 2026-12-22T05:06:20.674Z
+  modified: 2026-12-22T05:16:56.420Z
 ---
 
 Shipped 2026-12-21 (DJ-approved via Dispatcher, Lead-blessed byte-QC + re-QC). Three linked changes so a maintenance HOLD moves onto the firm schedule deliberately and safely, and backs off if the customer declines. All reversible / money-neutral. Same overlap engine as [[project_sched_page_doublebook_and_overlap_guard]].
@@ -24,3 +24,7 @@ Shipped 2026-12-21 (DJ-approved via Dispatcher, Lead-blessed byte-QC + re-QC). T
 **Why:** DJ wanted a hold to become a real booking in one tap (overlap-safe, then send the confirmation himself), the heads-up/confirmation send to actually book the slot, and a decline to cleanly release it — no dead holds, no double-books.
 
 **How to apply:** the ONE overlap engine for any "is this exact time bookable" question is `slot_free_probe` (or `build_day_plan(probe_min=...)`); never re-check reachability by grid membership. Any new "un-book a scheduled job" path reuses `return_to_hold_core`. Headless mutate testing of these is blocked by the `/owner/*` auth middleware (401s every path pre-routing) — it's a prod owner-auth boundary; run via Operator or confirm organically. See [[feedback_cant_headlessly_seed_is_security_feature]].
+
+**E2E (Operator, owner-auth, 2026-12-21):** all three green on disposable non-contactable holds — book_hold pick→sale/Scheduled, same-slot book→refuse+named-firm-blocker, return_to_hold→draft/Submitted date kept. The keep-current branch (no date/time → resolve from date_order) is validated-by-equivalence (same slot_free_probe + schedule_odoo_so as the pick path), organic-confirm on DJ's first real keep-current book; the ack-send text leg is code+shared-path verified, organic-confirm on DJ's first real ack-send on a hold.
+
+**PARKED (Lead 2026-12-21, non-blocking):** `slot_free_probe` names only a FIRM-job blocker (from build_day_plan's `schedule`); a draft-HOLD blocker shows generic "another reserved hold" because holds aren't in `schedule`. Naming the blocking hold would be a nicer refusal someday — low priority, the returned open-slots list already makes the refusal actionable. Also note: seeding a truly "empty" test day must exclude draft/Submitted HOLDS too (held_intervals reserves them), not just state sale/done — a sale/done-only emptiness check has a blind spot.
