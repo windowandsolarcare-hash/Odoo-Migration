@@ -160,6 +160,7 @@ Detail lives in topic files. Sharded by domain — open the matching `idx_<domai
 - feedback_builders_dont_sequence_or_defer.md — ★ Builders NEVER decide sequencing/pacing. Pacing = Lead/Dispatcher/DJ.
 - feedback_audit_stamp_confirm_firsthand.md — ★ (§15) Audit stamp = Lead confirms FIRSTHAND + durable in ledger; a builder's assertion isn't the stamp.
 - feedback_happy_path_e2e_before_dj.md — ★ (§16) No multi-step flow is DONE until Audit runs ONE happy-path pass + reports; DJ hits only EDGE cases.
+- feedback_batch_send_verify_roster_not_just_text.md — ★ For a BATCH customer-send, QC the ROSTER (who is actually queued + sendable, firsthand) — not just the message text/render; a correct template on an incomplete roster is still a miss (2026-12-22 night-before: GO on 1-of-4).
 - feedback_park_writes_its_reason.md — ★ Park/defer → WRITE the reason durably (AGENT_MAIL/task note); a parked task must never silently die.
 - feedback_cant_headlessly_seed_is_security_feature.md — ★ Can't stage a test needing privileged auth = a SECURITY BOUNDARY working; close on code-proof + organic observe, never a bypass.
 - feedback_restart_sessions_at_fleet_idle.md — ★ Restart long sessions during FLEET-IDLE, not mid-sprint.
