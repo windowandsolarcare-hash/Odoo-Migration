@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 4e67b763-0811-48ad-9309-a03b9da13378
-  modified: 2026-12-22T19:03:31.319Z
+  modified: 2026-12-22T19:34:57.683Z
 ---
 
 Shipped LIVE 2026-12-22 (commit dabc8682; builder Specialists, Lead QC + spec HEALTH_WATCHDOG_SPEC.md). Catches any unattended/background job that fails SILENTLY — the lesson from the ~2-week paywatch freeze (a tick that "ran" but swallowed a post-fetch throw → unrecorded customer Zelles).
@@ -27,8 +27,8 @@ Shipped LIVE 2026-12-22 (commit dabc8682; builder Specialists, Lead QC + spec HE
 
 **e2e VERIFIED firsthand 2026-12-22** (Operator drove the owner-walled selftest; Lead confirmed in Postgres): break → `watchdog_selftest` errored + `alerted_state='errored'` + push fired (11am, not quiet) + real jobs (release_holds, reminders) untouched; clear → `last_success_ts` newer than the error, `alerted_state` cleared, HUD card drops. The `job_health` PG lives on **wsc-memory-pillar** (`dpg-danl5vqjnfac7390g8g0-a`, ipAllowList `0.0.0.0/0` → directly queryable via Render MCP `query_render_postgres`).
 
-**GAPS green-lit 2026-12-22 (DJ; Specialists building AFTER the "Already paid" button; Lead QC):**
-- **Dead-man** (the watchdog watching itself — else IT fails silently): watchdog self-stamps `hb_ok('health_watchdog')` each tick; a SEPARATE independent scheduler job pushes DJ if that's stale OR MEMORY_DB_URL is unreachable (fail-LOUD); morning digest carries a daily "✓ watchdog healthy (last ran X)" assurance line. Residual accepted: if myday._broadcast/VAPID push channel itself is down, nothing in-app alerts → an off-box uptime monitor is a possible top layer (DJ deciding, not building yet).
-- **Credential-expiry reminders** (BOTH halves): a {name, expires_on|null, note} registry (ir.config_parameter) pushing at 14/7/1 days prior, PLUS reactive Odoo + Gmail-IMAP auth-fail heartbeats (a revoked key alerts even with no date). Verified no prior mechanism existed (`secret_sync.py` only rotates CHERYL_CLOUD_SECRET).
+**DEAD-MAN — LIVE + verified 2026-12-22** (health_watchdog.py commit 84d66f50 self-stamp; myday.py commit 9f72010f; deploy dep-dclcv09oa3dc73bu9bog): `run_watchdog_tick` self-stamps `heartbeat('health_watchdog', True, interval_s=300)` each run; `myday.deadman_check(subs, now_pt)` runs every `myday_notify_tick` (*/5, SEPARATE job) reading job_health for 'health_watchdog' via its OWN psycopg (not the watchdog module) → web-push "⚠ health watchdog looks down" if STALE (>interval×2.5) or the PG read THROWS (fail-LOUD), throttled ~1/PT-day IN-MEMORY (`_DEADMAN_LAST_ALERT` — survives a PG outage, resets on deploy = at most one extra), overnight-deferred; 7am digest carries "✓ watchdog healthy (last ran X)". ★ A MISSING row = "starting up" → returns '' / NO alert (Lead QC caught a day-one false-alarm: myday :2 fires before the watchdog's first self-stamp at :4 post-deploy; only a STALE existing row or a PG exception alerts). Verified firsthand: self-stamp row appears fresh at the first post-deploy :34 tick; the pre-:34 no-row window correctly stayed silent. Residual accepted: if myday._broadcast/VAPID push channel itself is down, nothing in-app alerts → off-box uptime monitor is the only cover (DJ deciding, not built).
+
+**Credential-expiry reminders** (BOTH halves) — green-lit 2026-12-22, Specialists BUILDING (Lead QC pending): a {name, expires_on|null, note} registry (ir.config_parameter) pushing at 14/7/1 days prior, PLUS reactive Odoo + Gmail-IMAP auth-fail heartbeats (a revoked key alerts even with no date). Verified no prior mechanism existed (`secret_sync.py` only rotates CHERYL_CLOUD_SECRET).
 
 Related: [[project_paywatch_card_hud_only_delivery_gap]] (the HUD-only delivery gap — paywatch cards render only in v2_hud.html, not on v2_job.html; next build adds an additive job-screen surface, HUD card stays).
