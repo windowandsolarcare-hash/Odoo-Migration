@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 4e67b763-0811-48ad-9309-a03b9da13378
-  modified: 2026-12-22T18:55:31.630Z
+  modified: 2026-12-22T19:03:31.319Z
 ---
 
 Shipped LIVE 2026-12-22 (commit dabc8682; builder Specialists, Lead QC + spec HEALTH_WATCHDOG_SPEC.md). Catches any unattended/background job that fails SILENTLY — the lesson from the ~2-week paywatch freeze (a tick that "ran" but swallowed a post-fetch throw → unrecorded customer Zelles).
@@ -24,5 +24,11 @@ Shipped LIVE 2026-12-22 (commit dabc8682; builder Specialists, Lead QC + spec HE
 **ran-vs-succeeded is the core rule:** a job that RUNS but returns ok:false / fetched nothing / threw = ERR, not success. Throttle = ~1 push per job+state per PT-day (alerted_state/alerted_ts); recovery clears alerted_state and the HUD card drops on its own (no "recovered" ping — silent clear, Lead's call).
 
 **To enroll a job:** instrument it in its `main.py` scheduler WRAPPER (`_scheduled_*`), not the job body — e.g. `_scheduled_paywatch` wraps the tick, inspects the result (ok:false/card_errors → hb_err), and calls `owner_health_watchdog.heartbeat(...)`. Currently enrolled: paywatch (money/900s), release_holds (customer/300s), reminders (customer/1800s). Add new unattended jobs the same way. Same rule for any future watchdog/alert: web-push via myday `_broadcast`, overnight-deferred, never Twilio.
+
+**e2e VERIFIED firsthand 2026-12-22** (Operator drove the owner-walled selftest; Lead confirmed in Postgres): break → `watchdog_selftest` errored + `alerted_state='errored'` + push fired (11am, not quiet) + real jobs (release_holds, reminders) untouched; clear → `last_success_ts` newer than the error, `alerted_state` cleared, HUD card drops. The `job_health` PG lives on **wsc-memory-pillar** (`dpg-danl5vqjnfac7390g8g0-a`, ipAllowList `0.0.0.0/0` → directly queryable via Render MCP `query_render_postgres`).
+
+**GAPS green-lit 2026-12-22 (DJ; Specialists building AFTER the "Already paid" button; Lead QC):**
+- **Dead-man** (the watchdog watching itself — else IT fails silently): watchdog self-stamps `hb_ok('health_watchdog')` each tick; a SEPARATE independent scheduler job pushes DJ if that's stale OR MEMORY_DB_URL is unreachable (fail-LOUD); morning digest carries a daily "✓ watchdog healthy (last ran X)" assurance line. Residual accepted: if myday._broadcast/VAPID push channel itself is down, nothing in-app alerts → an off-box uptime monitor is a possible top layer (DJ deciding, not building yet).
+- **Credential-expiry reminders** (BOTH halves): a {name, expires_on|null, note} registry (ir.config_parameter) pushing at 14/7/1 days prior, PLUS reactive Odoo + Gmail-IMAP auth-fail heartbeats (a revoked key alerts even with no date). Verified no prior mechanism existed (`secret_sync.py` only rotates CHERYL_CLOUD_SECRET).
 
 Related: [[project_paywatch_card_hud_only_delivery_gap]] (the HUD-only delivery gap — paywatch cards render only in v2_hud.html, not on v2_job.html; next build adds an additive job-screen surface, HUD card stays).
