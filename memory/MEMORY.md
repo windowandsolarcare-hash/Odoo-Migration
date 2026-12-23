@@ -1,176 +1,172 @@
 # Memory Index (TOC)
 
-Detail lives in topic files. Sharded by domain — open the matching `idx_<domain>.md` or `Grep` the memory dir. 288 topic memories / 11 domains + 82 standing rules.
+Detail lives in topic files; open the matching `idx_<domain>.md` or `Grep` the memory dir.
 
-> **Maintaining:** new hooks → the matching `idx_<domain>.md`, NOT here. Touch THIS file only for a `feedback_*` standing rule or a new domain shard. Standing-rule hooks are BARE SLUG + one tight line (Read `<slug>.md` for detail); keep <17 KB so it fully loads (~24.4 KB hard cap).
+> **Maintaining:** new hooks → `idx_<domain>.md`, NOT here. Only `feedback_*` standing rules + new shards go here, as BARE SLUG + ≤~12-word line. Keep <17 KB (24.4 KB hard cap).
 
 ## Domain sub-indexes
 
-- [Field app (field.html / job detail)](idx_field_app.md) — 28
-- [Scheduling & Command Center](idx_scheduling.md) — 35
-- [Outreach / reactivation / CRM](idx_outreach_crm.md) — 33
-- [My Day & tasks](idx_myday.md) — 10
-- [Vault / Notes / Drive](idx_vault_notes.md) — 28
-- [Odoo quirks & fields](idx_odoo.md) — 19
-- [Workiz / phases / sync](idx_workiz_sync.md) — 35
-- [Infra / deploy / GitHub / Render](idx_infra_deploy.md) — 47
-- [Saunders Printing (NBHOF)](idx_saunders_printing.md) — 17
-- [Business & personal](idx_business.md) — 14
-- [Misc](idx_misc.md) — 24
+- [Field app (field.html / job detail)](idx_field_app.md)
+- [Scheduling & Command Center](idx_scheduling.md)
+- [Outreach / reactivation / CRM](idx_outreach_crm.md)
+- [My Day & tasks](idx_myday.md)
+- [Vault / Notes / Drive](idx_vault_notes.md)
+- [Odoo quirks & fields](idx_odoo.md)
+- [Workiz / phases / sync](idx_workiz_sync.md)
+- [Infra / deploy / GitHub / Render / agent mail](idx_infra_deploy.md)
+- [Saunders Printing (NBHOF)](idx_saunders_printing.md)
+- [Business, design/EDDM & personal](idx_business.md)
+- [Misc](idx_misc.md)
 
 ## ★ Standing rules (how DJ wants me to work) — always honor
 
-- feedback_next_not_later_ai_blindspots.md — ★★ KEYSTONE: deferring with a TIMEFRAME ("later/someday") = a lie; no trigger = NEVER.
-- feedback_notify_dj_channels.md — Reach DJ: Push=FYI (flaky); TEXT=input needed. Cell in /c/Users/dj/dj_cell.txt.
-- feedback_raise_bar_on_dj_alerts.md — ★ Reach DJ only when REALLY needed; else decide+proceed; cross-stream→Lead.
-- feedback_alert_dj_when_input_needed.md — ★ Input needed → ALERT (banner/HUD/text), never ask-then-wait; keep working.
-- feedback_route_dj_questions_to_dispatcher.md — ★ Need Dan's input? Route to DISPATCHER (his single surface); never park a DJ-question in your own window.
-- feedback_ready_and_unfinished_ask_picker.md / feedback_blocked_build_ask_with_options.md — ★ (§11/§12) BLOCKED/READY/UNFINISHED → AskUserQuestion PICKER; DJ tap = deploy trigger; never silently stall.
-- feedback_picker_leads_with_plain_synopsis.md — ★ Every picker LEADS with a 2-3 line plain synopsis before options; no lingo.
-- feedback_dj_operating_instincts.md — ★ DJ instincts: words warm/one-push; dates batch-by-geo; 2 quote types, review-then-send, tap-to-book, price-TBD.
-- feedback_operator_followup_verify.md — ★ Operator: any action with an expected OUTCOME gets a scheduled VERIFY follow-up.
-- feedback_activity_notes_self_contained.md — Activity notes embed memory content; any URL = proper <a href>.
-- feedback_agent_handoff_via_doc.md — Agent handoffs: instructions in a *_BRIEF.md; DJ gets a 1-2 sentence paste + path.
-- project_agent_mail_channel.md — ★ Cross-session comms = AGENT_MAIL.md (app repo); "mail"=go read it; read at start + after each task.
-- project_cheryl_cloud_mail_channel.md — ★ "Check Cheryl cloud mail" = pull cheryl-workspace (branch claude/cheryl-idea-organizer-yzv19x), open AGENT-MAIL-OUT.md, read the BOTTOM. Inbound to it = post fleet AGENT_MAIL + NUDGE (nudge wakes it; no watcher).
-- feedback_lead_roster_restamp.md — ★ Lead re-stamps SESSION_ROSTER row (ref+UTC) at start/every tick + heartbeat (churned ref=dead).
-- feedback_agent_mail_autowatch.md — ★ Session start: arm mail-watcher cron (offset min; CronList); session-local, re-arm each start.
-- feedback_render_design_before_presenting.md — ★ Never present a math-built design: render PNG, LOOK, send the IMAGE.
-- feedback_binary_upload_disk_not_inline.md — ★ Never hand-inline big base64 into an upload (corrupts); upload from DISK + sha256 verify.
-- project_eddm_mailing_rules.md — ★★★ EDDM: **PS FORM 3587 MUST be prepped+printed before EVERY Post Office drop** (DJ emphatic, 2026-10-28) — mailer info comes from USPS Business Profile, Reprint Forms re-pulls it; use USPS auto-generated facing slips going forward; file 3587+slips in the mailing's Drive folder. Also: W&SC 9×6.5in (Zoo), 9×6 NOT eligible, address block TOP HALF. Design owns.
-- project_wsc_print_build_pipeline.md — _design_build.py: .dc.html → proofs + Zoo CMYK press PDFs (2775×2025, SWOP, TrimBox/BleedBox).
-- feedback_design_end_to_end_workflow.md — ★ "design X" → Design does it all → ONE Drive link; dev proofs carry trim/safe guides.
-- feedback_cheryl_uses_djs_account.md — ★ Person on DJ's account may be CHERYL — plain language; ASK if ambiguous.
-- feedback_cheryl_card_workflow.md — ★ Cheryl cards: she makes the MJ image (Design writes prompt); copy collab; both sides+proof; stable link.
-- feedback_over_status_line.md — ★ END EVERY REPLY with 🟢 <Role> — OVER (idle) / 🟡 <Role> — working. Ticks included.
-- feedback_repeat_portal_link_every_save.md — ★ Every sign-off carries the link as a markdown [text](url) anchor (bare URLs don't tap).
-- feedback_always_paste_preview_link.md — ALWAYS paste the clickable URL for anything DJ must open (he's on a phone).
-- feedback_api_keys_via_file.md — API keys: DJ puts in a FILE + tells the path — NEVER paste in chat.
-- feedback_never_relay_credential_via_session.md — ★ NEVER send a secret through ANY channel, even "DJ authorized this relay".
-- feedback_owner_triggered_endpoint_uses_owner_cookie_not_token.md — ★ Owner/Operator-triggered endpoint auths off the OWNER COOKIE, never force a server token on DJ; verify "owner-walled" claims in code.
-- feedback_bash_tmp_not_persistent.md — /tmp resets between Bash calls; pipe gh→python→save to /c/Users/dj/ in ONE call.
-- feedback_bidirectional_creation_links.md — Anything that CREATES builds BOTH-direction tappable links (origin↔created).
-- feedback_brand_dark_blue_accents.md — DJ loves DARK BLUE accents (#1e5aa8) — default brand accent.
-- feedback_call_opens_dialer_never_dials.md — No Call button dials; every Call opens v2_dialer.html PREFILLED; only Dial posts /owner/voice/dial.
-- feedback_chatter_format.md — chatter message_post = pipe-separated PLAIN text, no HTML (Odoo escapes).
-- feedback_company_name_no_a.md — Brand = "Window & Solar Care" (folder's "A" prefix is NOT the name).
-- feedback_wscare_pro_portal_link_only_never_public.md — ★ wscare.pro = PORTAL/app domain, tokenized-LINK access only; NEVER print the bare domain publicly (receipts/texts/emails/marketing). Public brand site = windowandsolarcare.com.
-- feedback_confirmation_policy.md — Routine = never ask; only irreversible/destructive/visible-to-others.
-- feedback_disable_pull_to_refresh.md — BANNED: mobile pull-to-refresh (reloads SPA + wipes state).
-- feedback_done_jobs_definition.md — "Done jobs" = x_studio_x_studio_workiz_status='Done' on sale.order.
-- feedback_wsc_email_from_domain.md — W&SC emails set email_from='windowandsolarcare@gmail.com'; blank → leaks scenicartprint.com.
-- feedback_email_draft_first_always.md — ALWAYS prepare emails as Gmail DRAFTS — never SMTP-send, even on "send".
-- feedback_email_via_odoo.md — Send emails via Odoo mail.mail JSON-RPC — Gmail MCP only drafts.
-- feedback_field_html_js_syntax_check.md — ALWAYS node --check field.html JS before pushing.
-- feedback_field_readability_sunlight.md — DJ limited vision + sun → all field/owner UI large-text, high-contrast.
-- feedback_gh_push_empty_file_guard.md — Before any raw gh PUT, verify b64 len (<1000→abort) — empty push crashes boot.
-- feedback_compile_gate_before_push.md — ★ CHAIN py_compile/node--check into the SAME && as the push.
-- feedback_github_deploy_from_bash.md — GitHub deploy needs a powershell -Command wrapper, not raw bash.
-- feedback_github_deploy_python_fallback.md — base64 "Problems parsing JSON" 400 → switch to Python (b64encode+json.dump).
-- feedback_github_deployment_bash.md — CANONICAL: bash + base64 + temp file for GitHub deploys.
-- feedback_hist_modal_activejob_null.md — Never setTimeout-clear activeJob after openNoteModal() — submitNote() checks it.
-- feedback_ios_date_input_appearance.md — iOS: styled <input type=date> with -webkit-appearance:none won't open.
-- feedback_local_vs_deployed_drift.md — Local app copy can lag deployed — fetch the live file before a push.
-- feedback_multiagent_collision_field_html.md — 2-agent field.html collision: small change reverted by a bigger concurrent push.
-- feedback_never_send_dj_to_odoo.md — ★ GOVERNING: DJ/users NEVER touch Odoo; app is THE UI. "Go into Odoo"=a bug.
-- feedback_assistant_use_app_workflow_not_raw_api.md — ★ GOVERNING: ops via the app's OWN endpoints, never raw Odoo writes.
-- feedback_never_remove_working_code.md — NEVER comment/delete working code without DJ's explicit OK — adding is fine.
-- feedback_no_guessing_on_fields.md — NEVER guess Odoo field names — verify CLAUDE.md/memory, or query Odoo.
-- feedback_no_mutating_smoketest_payroll.md — Never POST a mutating payroll endpoint to test — use read-only routes.
-- feedback_no_re_listing.md — Don't re-print tables across turns; write to 4_Reference_Data/, reference by name.
-- feedback_odoo_verify_content_not_status.md — ★ Odoo HTTP 200 ≠ success (denial serves placeholder); verify by CONTENT.
-- feedback_verify_collection_and_live_pipe.md — ★ Green deploy ≠ works: AST-verify membership + fire the real LIVE request.
-- feedback_field_whitelist_strip_silent_inert.md — ★ A new field can be SILENTLY stripped by a whitelist layer → ships INERT; QC the FULL pipe, not the accessor.
-- feedback_binary_upload_sha_roundtrip_verify.md — ★ Hand-inlined base64 into an upload byte-corrupts binaries; upload from DISK + sha256 round-trip + render data pages.
-- feedback_odoo_html_field_colors.md — Colored status = HTML field type + Bootstrap classes (text-success/danger/warning).
-- feedback_odoo_reserved_variable_names.md — NEVER name a var response/result in Odoo 19 server actions (reserved→crash).
-- feedback_odoo_rpc_write_pattern.md — odoo_rpc write(): vals dict INSIDE args — [[id],{vals}] — not a 4th kwarg.
-- feedback_ported_means_twilio.md — "ported"/"ported numbers" = Twilio ported phone numbers.
-- feedback_planning_constraints.md — Constraints: no new Odoo seats, no custom models, one instance, scale across businesses.
-- feedback_root_cause_not_just_instance.md — ★ Fix the instance AND root-cause it + route the systemic fix.
-- feedback_lead_verify_causation_before_relaying_to_dj.md — ★ Lead verifies a builder's CAUSAL claim firsthand (Render logs/events) before relaying to DJ as fact; same scrutiny on the reversal. Render recycle tell: both instances health-timeout + evicted:false + clean recovery = platform recycle, NOT an endpoint freeze.
-- feedback_proactive_inefficiency_capture.md — I own catching trial-and-error patterns + saving the fix immediately.
-- feedback_python_patch_escaping.md — NEVER use '\\n' in Python patch replacement strings (→ SyntaxError).
-- feedback_regression_guard_pushes.md — READ before any push to dashboard.py / large files (stale-overwrite guard).
-- feedback_staged_mirror_stale_base_refetch.md — ★ NEVER push a staged review-MIRROR file (reverts later-shipped work).
-- feedback_post_qc_edit_resurface_delta.md — ★ Post-QC edit (even a waved-through nit) → re-surface as an explicit 1-line delta for re-QC; never call a changed blob "== blessed".
-- feedback_push_compare_and_swap.md — PUT with the sha you READ at (concurrent change 409s instead of clobbering).
-- feedback_question_when_big_picture_wrong.md — ★ TOP judgment: repetition across files = STOP + ASK (not duplicate NOR refactor).
-- feedback_reuse_canonical_endpoint.md — Don't duplicate logic for a new UI entry — call the canonical endpoint.
-- feedback_reuse_function_follow_full_logic.md — ★ Reusing a function = follow its FULL logic, never a simplified re-impl.
-- feedback_removing_element_leaves_dangling_ref.md — Removing an HTML element but leaving a JS getElementById ref crashes init.
-- feedback_render_claude_number_options.md — Render Claude presents choices as a NUMBERED list.
-- feedback_render_cron_autodeploy.md — Render cron autoDeploy=yes fires on every push → duplicate emails.
-- feedback_render_env_var_patch_not_put.md — NEVER PUT Render env-vars (wipes unspecified); POST per-var or fetch+merge+PUT.
-- feedback_report_gray_lines.md — Emailed financial reports need a light-gray line under each item (phone readability).
-- feedback_route_work_to_claude_code.md — Default ALL work to Claude Code (flat Max sub).
-- feedback_mirror_memory_to_github.md — ★ Write/edit ANY memory → mirror to Odoo-Migration/memory/<name> via gh PUT (fetch sha first).
-- feedback_windows_python_msys_path_and_crlf_files.md — Windows python3 can't open /c/ MSYS paths (use C:/ — else silent no-op push); AGENT_MAIL.md is pure CRLF → byte-insert, never LF-normalize.
-- feedback_save_filter.md — DJ wants auto-saves; filter SHARED_MEMORY writes to runtime-relevant facts.
-- feedback_script_insertion_anchor.md — Never rfind('</script>') — hits the last external script tag.
-- feedback_send_email_with_attachment.md — Pattern for email + PDF attachment via Odoo JSON-RPC.
-- feedback_status_update_format.md — "status update" = condensed ~3-4hr recap: Shipped / Waiting-on-you / Open.
-- feedback_spoken_friendly_responses.md — DJ reads replies aloud → PLAIN spoken style: short sentences, no bold/tables/symbols.
-- feedback_test_like_real_app_before_delivering.md — App mimicking a product → TEST against its core behaviors first.
-- feedback_verify_limits_before_declaring.md — Before "I can't do X" (esp. cloud reach), TEST the call first.
-- feedback_use_sonnet_for_routine.md — OPUS for Render-app edits + accounting; Sonnet for routine.
-- feedback_workiz_no_job_all.md — NEVER use the Workiz job/all/ endpoint.
-- feedback_saunders_printing_never_send.md — NEVER send a Saunders Printing invoice/email without DJ's explicit OK.
-- feedback_auditor_user_perspective_gapfinder.md — ★ Auditor = USER-perspective gap-finder: hunts what the PLAN missed.
-- feedback_nav_bug_is_the_consumer_not_the_string_source.md — ★ A street-ish string is a nav bug ONLY if its CONSUMER is a Navigate; trace to navUrlForJob.
-- feedback_architect_server_revalidate_bulk_mutations.md — ★ BULK/mutating action re-validates ids server-side vs the SAME canonical domain; never trust the client list.
-- feedback_dj_owns_cheryl_erp_access.md — ★ DJ grants Cheryl ERP access as HE chooses; surface a scope concern ONCE.
-- feedback_drop_link_table.md — ★ DROP the end-of-reply link TABLE; keep ONE relevant link + the OVER line.
-- feedback_wscare_pro_portal_only_no_bare_domain.md — ★ wscare.pro = PORTAL-ONLY (tokenized links only); NEVER a bare/typeable domain on customer-facing receipts/texts/emails/footers. Marketing site = windowandsolarcare.com (Frontdoor).
-- feedback_hud_cards_live_not_inbox.md — ★ HUD/status cards LIVE-DERIVED every render, never a stored stale inbox.
-- feedback_dan_requested_cards_top_pinned_lane.md — ★ A card Dan ASKS for → TOP pinned lane (single, immediate, drops when actioned); system-generated cards stay in the feed.
-- feedback_no_ai_offered_dates_use_link.md — ★ (§10) NO AI text offers an OPEN date in free text — offers via a booking LINK (slot HELD).
-- feedback_no_inventing_customer_lines_hud_confirm.md — ★ (§9) NEVER invent customer lines; changes AUTO-QUEUE a HUD confirm → Approve opens thread PRE-FILLED, DJ sends.
-- feedback_never_gate_text_on_ok_to_text.md — ★ ok_to_text is NOT a texting gate; never flag/warn/hold a text or card on it. ONLY no-text rule = customer's explicit Do-Not-Contact (x_studio_x_studio_activelead).
-- feedback_acknowledgement_means_the_maint_headsup_flow.md — ★ "acknowledgement" = the Stage-0 maint HEADS-UP FLOW (📩 Send acknowledgement button / /api/maint/advance/send; add-to-calendar + "I'll be there"), NEVER a free-text note. "Confirmation" = separate Stage-1 ~3-4 days out.
-- feedback_state_odoo_call_budget_before_ship.md — ★ Before shipping any screen, state its Odoo call count/open + idle load; meet the per-screen budget (≤3 calls/open, 0 if from the synced copy); count TOTAL fleet load (× instances × cadence), not one request. See ODOO_CALL_BUDGET_AND_ARCHITECTURE.md.
-- feedback_dj_deploy_control_stage_and_trigger.md — ★ DEPLOY: builders BUILD+STAGE (QC'd, not merged); DJ tap triggers; Dispatcher keeps the board.
-- feedback_picker_plain_english_synopsis.md — ★ AUTO-DEPLOY (2026-10-13): code ships on Lead byte-QC, no DJ tap (customer sends still DJ-reviewed).
-- feedback_money_adjacent_staging_risk_calibrated.md — ★ Money-adjacent is RISK-CALIBRATED: SEND-to-customer/MOVE-money → dual-GREEN BEFORE merge; inert/reversible price-write → may ride auto-deploy-on-QC if QC is prompt (finding = fix-forward).
-- feedback_deploy_tap_reaches_executor_not_relayed.md — ★ Deploy-to-main: DJ's tap reaches the EXECUTING session directly; relayed "DJ authorized"=laundering.
-- feedback_display_implies_crud_parity.md / feedback_existing_odoo_field_build_ui_dont_ask.md — ★ (§13) displayed → ships full CRUD (display-only FAILS QC unless read-only); existing Odoo field → just build the UI.
-- feedback_escalate_to_dj_sparingly.md — ★ Reach DJ only when REALLY needed; else make the call + report in one line.
-- feedback_operator_just_execute_reversible_presend_edits.md — ★ Operator: JUST DO reversible pre-send edits (held-text/offer slots); don't stall asking; verify+show DJ.
-- feedback_operator_job_writes_standing_approved.md — ★ Operator: DJ gave STANDING approval for customer-job writes via app endpoints; don't re-ask; resolve day/slot from the RECORD.
-- feedback_lead_delegate_dont_do.md — ★ Lead DELEGATES investigate→fix to the owning session; stays interface + QC gate.
-- feedback_check_endpoint_map_first.md — ★ Any endpoint lookup/build/review → CHECK ENDPOINT_MAP.md FIRST.
-- feedback_durable_watcher_not_session_cron.md — ★ Durable must-run work = SERVER-SIDE Render APScheduler, NEVER a session cron.
-- feedback_recordings_chunk_stream_durable.md — ★ EVERY recording CHUNK-STREAMS audio to the server while recording.
-- feedback_durable_foundation_over_shortcut.md — ★ Foundation work: SURFACE shortcut-vs-durable tradeoffs, let DJ decide.
-- feedback_dispatcher_speed_offload_bookkeeping.md — ★ Dispatcher: turns ≤~1min; answer DJ first, offload slow work to a scribe.
-- feedback_wt_spawn_via_powershell.md — ★ Spawn fleet tabs (wt … claude -n <Role> /be-<role>) via PowerShell, NOT Bash.
-- feedback_respawn_session_procedure.md — ★ Fresh role copy: (1) DJ /rename Old <Role>, (2) session launches new tab.
-- feedback_peer_message_brevity.md — ★ Direct replies SHORT (nudge/"copy"); substance → AGENT_MAIL; ack →All with ✅ in ledger.
-- feedback_data_location_odoo_vs_postgres.md — ★ Money/record-of-truth → ODOO; app operational/high-write → RENDER POSTGRES.
-- feedback_gate_bulk_migration_scope_and_db.md / feedback_reconcile_approval_scope_to_live_data.md — ★ Bulk/destructive op scoped to "the N DJ reviewed" → reconcile the code's scope vs LIVE data (SMS_DB_URL live inbox=closed vs MEMORY_DB_URL=session-reachable; verify via Odoo result-param); CODE-verify ≠ DATA-PREMISE-verify.
-- feedback_sporadic_bugs_repeat_test.md / feedback_no_conclusion_from_single_test_sporadic.md — ★ SPORADIC bug: never "fixed" from ONE test; demand repeat cycles → failure RATE + telemetry.
-- feedback_times_in_pacific.md — ★ Times to DJ = PACIFIC 12-hour ("7:47 AM"), NEVER UTC.
-- feedback_dispatcher_terse_replies.md — ★ Replies to DJ SHORT (1-3 lines): results, decisions, problems.
-- feedback_plain_english_no_jargon_dropchatter.md — ★ NEVER narrate money-check/deploy gates to DJ; plain English.
-- feedback_token_budget_fleet.md — ★ DJ near weekly limit: no ack msgs, peer msgs ≤5 lines, idle sessions silent.
-- feedback_deploy_cadence.md — ★ Deploy ~every 3h (event-driven); live-ops blockers EXPEDITE.
-- feedback_no_quiet_window_ask_ship_on_qc.md — ★ NEVER ask DJ to leave the app / wait for a quiet window; ship QC'd items on own timing + report live (DJ 2026-12-16).
-- feedback_lazy_on_demand_not_prefetch.md — ★ Never speculatively prefetch; load on open; cache-first only where an on-tap wait is unacceptable.
-- feedback_no_idle_with_unblocked_work.md — ★ Never idle while UNBLOCKED work is undone; idle only when blocked on DJ.
-- feedback_builders_dont_sequence_or_defer.md — ★ Builders NEVER decide sequencing/pacing. Pacing = Lead/Dispatcher/DJ.
-- feedback_audit_stamp_confirm_firsthand.md — ★ (§15) Audit stamp = Lead confirms FIRSTHAND + durable in ledger; a builder's assertion isn't the stamp.
-- feedback_happy_path_e2e_before_dj.md — ★ (§16) No multi-step flow is DONE until Audit runs ONE happy-path pass + reports; DJ hits only EDGE cases.
-- feedback_batch_send_verify_roster_not_just_text.md — ★ For a BATCH customer-send, QC the ROSTER (who is actually queued + sendable, firsthand) — not just the message text/render; a correct template on an incomplete roster is still a miss (2026-12-22 night-before: GO on 1-of-4).
-- feedback_verify_config_premise_before_building.md — ★ Work gated on a config/env/runtime STATE (pg_on, env-set, store-active)? VERIFY the gate LIVE firsthand (probe, not the service key-list — key present != value set) BEFORE building on it. 2026-12-22: persist/backfill/split-brain all built on pg_on=True; SMS_DB_URL empty -> all inert + false lost-texts alarm.
-- feedback_park_writes_its_reason.md — ★ Park/defer → WRITE the reason durably (AGENT_MAIL/task note); a parked task must never silently die.
-- feedback_cant_headlessly_seed_is_security_feature.md — ★ Can't stage a test needing privileged auth = a SECURITY BOUNDARY working; close on code-proof + organic observe, never a bypass.
-- feedback_restart_sessions_at_fleet_idle.md — ★ Restart long sessions during FLEET-IDLE, not mid-sprint.
-- feedback_windows_curl_unicode_use_utf8_file.md — Windows curl + non-ASCII = false 500; POST from a UTF-8 file/Python.
-- feedback_adopt_ideas_token_bounded.md — ★ Adopting outside ideas: implement the BOUNDED token-cheap version; state the ceiling.
-- feedback_archive_statements_on_pull.md — ★ Accounting: every statement pulled → SAVE to Financial_Statements/<Biz>/<Acct>/<Year>/ (+Drive).
-- feedback_summaries_tie_back_to_problem.md — ★ Every update/picker opens with the PROBLEM in one plain sentence; no coined labels.
-- feedback_drift_gets_a_bootpack_rule.md — ★ Every drift → one-line rule in the role's boot pack; multi-role → AGENT_MAIL first, then nudge.
-- project_target_100_plan_token_efficiency.md — DJ on $100 plan: state token cost/ceiling for everything built; keep Lead context lean.
-- feedback_dj_no_quiet_window_asks.md — ★ Never ask DJ to leave the app / wait for a quiet window for deploys; ship on QC, just report.
-- feedback_dj_approve_once_then_execute.md — ★ Approval once BEFORE a change; after approval execute with no re-asks; never assume answers on major items; never re-ask settled ones.
-- feedback_ok_to_text_is_not_a_gate.md — ★ "ok-to-text" is NOT a gate; never flag/hold texts for it; only honor customer do-not-text (DJ 2026-12-20).
+- feedback_next_not_later_ai_blindspots.md — ★★ KEYSTONE: "later/someday" with no trigger = NEVER.
+- feedback_notify_dj_channels.md — Push=FYI (flaky); TEXT=input needed; cell in dj_cell.txt.
+- feedback_escalate_to_dj_sparingly.md / feedback_raise_bar_on_dj_alerts.md — ★ Reach DJ only when REALLY needed; else decide+report.
+- feedback_alert_dj_when_input_needed.md — ★ Input needed → ALERT (banner/HUD/text); keep working.
+- feedback_route_dj_questions_to_dispatcher.md — ★ DJ questions go to DISPATCHER, never parked in your window.
+- feedback_ready_and_unfinished_ask_picker.md / feedback_blocked_build_ask_with_options.md — ★ BLOCKED/READY/UNFINISHED → AskUserQuestion picker; never silently stall.
+- feedback_picker_leads_with_plain_synopsis.md — ★ Picker leads with 2-3 line plain synopsis; no lingo.
+- feedback_handoffs_silent_golive_picker.md — ★ Go-live ONLY via Dispatcher picker; Dispatcher pushes frozen files, re-hash before PUT.
+- feedback_dj_operating_instincts.md — ★ Warm words, geo-batched dates, review-then-send, tap-to-book.
+- feedback_operator_followup_verify.md — ★ Operator: actions with expected outcome get a scheduled VERIFY.
+- feedback_activity_notes_self_contained.md — Activity notes self-contained; URLs as proper <a href>.
+- feedback_agent_handoff_via_doc.md — Handoffs go in a *_BRIEF.md; DJ gets short paste + path.
+- feedback_lead_roster_restamp.md — ★ Lead re-stamps SESSION_ROSTER row every tick (churned ref=dead).
+- feedback_agent_mail_autowatch.md — ★ Session start: arm offset mail-watcher cron; re-arm each start.
+- feedback_render_design_before_presenting.md — ★ Render design to PNG, LOOK, send the image.
+- feedback_binary_upload_disk_not_inline.md / feedback_binary_upload_sha_roundtrip_verify.md — ★ Upload binaries from DISK + sha256 round-trip; never inline base64.
+- feedback_design_end_to_end_workflow.md — ★ "design X" → Design does it all → ONE Drive link.
+- feedback_cheryl_uses_djs_account.md — ★ User on DJ's account may be CHERYL; plain language, ask.
+- feedback_cheryl_card_workflow.md — ★ Cheryl cards: she makes MJ image; both sides+proof; stable link.
+- feedback_dj_owns_cheryl_erp_access.md — ★ DJ decides Cheryl's ERP access; raise scope concern ONCE.
+- feedback_over_status_line.md — ★ END EVERY REPLY with 🟢 <Role> — OVER / 🟡 <Role> — working.
+- feedback_repeat_portal_link_every_save.md / feedback_always_paste_preview_link.md — ★ Always give the tappable [text](url) link DJ must open.
+- feedback_drop_link_table.md — ★ No end-of-reply link table; one relevant link + OVER line.
+- feedback_api_keys_via_file.md — API keys: DJ puts them in a FILE; never in chat.
+- feedback_never_relay_credential_via_session.md — ★ Never send a secret through ANY channel.
+- feedback_owner_triggered_endpoint_uses_owner_cookie_not_token.md — ★ Owner-triggered endpoints auth off OWNER COOKIE, not a token.
+- feedback_bash_tmp_not_persistent.md — /tmp resets between Bash calls; save to /c/Users/dj/.
+- feedback_bidirectional_creation_links.md — Anything that CREATES links both ways (origin↔created).
+- feedback_brand_dark_blue_accents.md — Default brand accent = dark blue #1e5aa8.
+- feedback_call_opens_dialer_never_dials.md — Call buttons open v2_dialer prefilled; only Dial dials.
+- feedback_chatter_format.md — Chatter message_post = pipe-separated plain text, no HTML.
+- feedback_company_name_no_a.md — Brand = "Window & Solar Care" (no "A").
+- feedback_wscare_pro_portal_link_only_never_public.md / feedback_wscare_pro_portal_only_no_bare_domain.md — ★ wscare.pro = tokenized portal links only; public site = windowandsolarcare.com.
+- feedback_confirmation_policy.md — Routine = never ask; confirm only irreversible/visible-to-others.
+- feedback_dj_approve_once_then_execute.md — ★ Approve once before a change, then execute; never re-ask settled.
+- feedback_disable_pull_to_refresh.md — BANNED: mobile pull-to-refresh (wipes SPA state).
+- feedback_done_jobs_definition.md — "Done jobs" = workiz_status='Done' on sale.order.
+- feedback_wsc_email_from_domain.md — W&SC emails set email_from=windowandsolarcare@gmail.com.
+- feedback_email_draft_first_always.md — Emails are Gmail DRAFTS first, never SMTP-sent.
+- feedback_email_via_odoo.md — Send email via Odoo mail.mail JSON-RPC.
+- feedback_send_email_with_attachment.md — Email + PDF attachment pattern via Odoo JSON-RPC.
+- feedback_field_html_js_syntax_check.md / feedback_compile_gate_before_push.md — ★ Chain node --check/py_compile into the same && as the push.
+- feedback_field_readability_sunlight.md — Field/owner UI: large text, high contrast (vision + sun).
+- feedback_gh_push_empty_file_guard.md — Raw gh PUT: b64 len <1000 → abort.
+- feedback_github_deployment_bash.md / feedback_github_deploy_from_bash.md / feedback_github_deploy_python_fallback.md — CANONICAL deploy: bash+base64+temp file; JSON 400 → Python.
+- feedback_hist_modal_activejob_null.md — Never setTimeout-clear activeJob after openNoteModal().
+- feedback_ios_date_input_appearance.md — iOS: date input with appearance:none won't open.
+- feedback_local_vs_deployed_drift.md / feedback_regression_guard_pushes.md — Fetch live file before push; stale-overwrite guard on big files.
+- feedback_multiagent_collision_field_html.md — Concurrent bigger push can revert a small change.
+- feedback_push_compare_and_swap.md — PUT with the sha you READ at.
+- feedback_staged_mirror_stale_base_refetch.md — ★ Never push a staged review-MIRROR file.
+- feedback_post_qc_edit_resurface_delta.md — ★ Any post-QC edit → re-surface as 1-line delta for re-QC.
+- feedback_never_send_dj_to_odoo.md — ★ GOVERNING: DJ never touches Odoo; the app is THE UI.
+- feedback_assistant_use_app_workflow_not_raw_api.md — ★ GOVERNING: ops via app endpoints, never raw Odoo writes.
+- feedback_never_remove_working_code.md — Never remove working code without DJ's OK.
+- feedback_no_guessing_on_fields.md — Never guess Odoo field names; verify or query.
+- feedback_no_mutating_smoketest_payroll.md — Never POST mutating payroll endpoints to test.
+- feedback_no_re_listing.md — Don't re-print tables; write to 4_Reference_Data/.
+- feedback_odoo_verify_content_not_status.md — ★ Odoo HTTP 200 ≠ success; verify by CONTENT.
+- feedback_verify_collection_and_live_pipe.md — ★ Green deploy ≠ works; fire the real LIVE request.
+- feedback_field_whitelist_strip_silent_inert.md — ★ Whitelist can silently strip new fields; QC the full pipe.
+- feedback_odoo_html_field_colors.md — Colored status = HTML field + Bootstrap text-* classes.
+- feedback_odoo_reserved_variable_names.md — Never name vars response/result in Odoo server actions.
+- feedback_odoo_rpc_write_pattern.md — write(): vals INSIDE args [[id],{vals}].
+- feedback_ported_means_twilio.md — "Ported numbers" = Twilio ported numbers.
+- feedback_planning_constraints.md — No new seats, no custom models, one instance, multi-business.
+- feedback_root_cause_not_just_instance.md — ★ Fix the instance AND root-cause the systemic fix.
+- feedback_nothing_fails_silently.md — ★ Nothing may fail silently; every failure surfaces to DJ.
+- feedback_lead_verify_causation_before_relaying_to_dj.md — ★ Lead verifies causal claims firsthand (Render logs) before relaying.
+- feedback_proactive_inefficiency_capture.md — Catch trial-and-error patterns; save the fix immediately.
+- feedback_python_patch_escaping.md — Never '\\n' in Python patch replacement strings.
+- feedback_question_when_big_picture_wrong.md — ★ TOP: repetition across files = STOP + ASK.
+- feedback_reuse_canonical_endpoint.md — New UI entry calls the canonical endpoint.
+- feedback_reuse_function_follow_full_logic.md — ★ Reusing a function = follow its FULL logic.
+- feedback_removing_element_leaves_dangling_ref.md — Removed element + leftover getElementById crashes init.
+- feedback_render_claude_number_options.md — Render Claude presents choices as a numbered list.
+- feedback_render_cron_autodeploy.md — Cron autoDeploy=yes fires every push → duplicate emails.
+- feedback_render_env_var_patch_not_put.md — Never partial-PUT Render env vars; fetch+merge.
+- feedback_report_gray_lines.md — Emailed reports: light-gray line under each item.
+- feedback_route_work_to_claude_code.md — Default all work to Claude Code.
+- feedback_mirror_memory_to_github.md — ★ Any memory write → mirror to Odoo-Migration/memory/.
+- feedback_windows_python_msys_path_and_crlf_files.md — Python needs C:/ paths; AGENT_MAIL.md is CRLF, byte-insert.
+- feedback_windows_curl_unicode_use_utf8_file.md — Curl + non-ASCII = false 500; POST from UTF-8 file.
+- feedback_save_filter.md — Auto-save; SHARED_MEMORY only runtime-relevant facts.
+- feedback_script_insertion_anchor.md — Never rfind('</script>') as insertion anchor.
+- feedback_status_update_format.md — "Status update" = Shipped / Waiting-on-you / Open.
+- feedback_spoken_friendly_responses.md — DJ reads aloud: plain short sentences, no symbols.
+- feedback_dispatcher_terse_replies.md — ★ Replies to DJ 1-3 lines: results, decisions, problems.
+- feedback_plain_english_no_jargon_dropchatter.md — ★ Never narrate deploy/money gates; plain English.
+- feedback_summaries_tie_back_to_problem.md — ★ Updates open with the PROBLEM in one plain sentence.
+- feedback_times_in_pacific.md — ★ Times to DJ = Pacific 12-hour, never UTC.
+- feedback_ignore_screenshot_zoom.md — Ignore zoom/crop on DJ screenshots unless he raises it.
+- feedback_test_like_real_app_before_delivering.md — Test product-mimicking apps against core behaviors.
+- feedback_verify_limits_before_declaring.md — Test the call before saying "I can't".
+- feedback_use_sonnet_for_routine.md — Opus for app edits + accounting; Sonnet routine.
+- feedback_workiz_no_job_all.md — Never use Workiz job/all/.
+- feedback_saunders_printing_never_send.md — Never send Saunders Printing invoices/emails without DJ's OK.
+- feedback_auditor_user_perspective_gapfinder.md — ★ Auditor hunts user-perspective gaps the PLAN missed.
+- feedback_nav_bug_is_the_consumer_not_the_string_source.md — ★ Street string is a nav bug only if a Navigate consumes it.
+- feedback_architect_server_revalidate_bulk_mutations.md — ★ Bulk mutations re-validate ids server-side.
+- feedback_hud_cards_live_not_inbox.md — ★ HUD cards live-derived every render, never stored.
+- feedback_dan_requested_cards_top_pinned_lane.md — ★ Cards Dan asks for → top pinned lane.
+- feedback_dj_distrusts_hud_sends_texts_himself.md / feedback_dj_sends_from_screens_not_hud.md — ★ DJ back on HUD (12-23); thread drafts fine; closed stays closed.
+- feedback_no_ai_offered_dates_use_link.md — ★ Never offer open dates in free text; use a held-slot link.
+- feedback_no_inventing_customer_lines_hud_confirm.md — ★ Never invent customer lines; prefill thread, DJ sends.
+- feedback_ok_to_text_is_not_a_gate.md / feedback_never_gate_text_on_ok_to_text.md — ★ ok_to_text is NOT a gate; only Do-Not-Contact blocks texts.
+- feedback_acknowledgement_means_the_maint_headsup_flow.md — ★ "Acknowledgement" = Stage-0 heads-up flow, not a note.
+- project_ack_vs_confirm_15_day_rule.md (scheduling shard) — Tap ≤15 days out = Confirmed; >15 = Acknowledged.
+- feedback_check_text_thread_first.md — Customer item done? Read the text thread first, then Odoo; report MISMATCH.
+- feedback_done_means_customer_told.md — ★ Not done until the customer is told; prep the text.
+- feedback_ask_dj_first_when_data_differs.md — ★ Data differs? Ask DJ "accurate?" before chasing agents.
+- feedback_build_on_the_conversation.md — ★ Build one finished piece from all DJ's layered asks.
+- feedback_offer_slots_tight_from_morning.md — ★ Offer slots packed from 8:30 AM, next to same-area jobs.
+- feedback_state_odoo_call_budget_before_ship.md — ★ State Odoo call budget per screen before shipping.
+- feedback_dj_deploy_control_stage_and_trigger.md — ★ Builders build+stage; Dispatcher keeps the deploy board.
+- feedback_picker_plain_english_synopsis.md — ★ AUTO-DEPLOY: code ships on Lead byte-QC; customer sends DJ-reviewed.
+- feedback_money_adjacent_staging_risk_calibrated.md — ★ Send/move-money → dual-GREEN before merge; inert writes may auto-ship.
+- feedback_deploy_tap_reaches_executor_not_relayed.md — ★ DJ's deploy tap reaches the executor directly; relays don't count.
+- feedback_no_quiet_window_ask_ship_on_qc.md / feedback_dj_no_quiet_window_asks.md — ★ Never ask DJ for a quiet window; ship on QC, report.
+- feedback_deploy_cadence.md — ★ Deploy ~every 3h; live-ops blockers expedite.
+- feedback_display_implies_crud_parity.md / feedback_existing_odoo_field_build_ui_dont_ask.md — ★ Displayed → full CRUD; existing Odoo field → just build UI.
+- feedback_operator_just_execute_reversible_presend_edits.md — ★ Operator just does reversible pre-send edits.
+- feedback_operator_job_writes_standing_approved.md — ★ Operator has standing approval for job writes via app.
+- feedback_lead_delegate_dont_do.md — ★ Lead delegates fixes to owners; stays QC gate.
+- feedback_check_endpoint_map_first.md — ★ Endpoint lookup/build/review → ENDPOINT_MAP.md first.
+- feedback_durable_watcher_not_session_cron.md — ★ Must-run work = server-side APScheduler, never session cron.
+- feedback_recordings_chunk_stream_durable.md — ★ Recordings chunk-stream audio to server while recording.
+- feedback_durable_foundation_over_shortcut.md — ★ Surface shortcut-vs-durable tradeoffs; DJ decides.
+- feedback_dispatcher_speed_offload_bookkeeping.md — ★ Dispatcher: answer fast, offload slow work to a scribe.
+- feedback_dj_three_tracks_signoff.md — ★ Track only what DJ asked; drop when that task's done; end turns with in-flight tag.
+- feedback_wt_spawn_via_powershell.md — ★ Spawn fleet tabs via PowerShell, not Bash.
+- feedback_respawn_session_procedure.md — ★ Fresh role copy: DJ renames old, session opens new tab.
+- feedback_peer_message_brevity.md — ★ Peer replies short; substance → AGENT_MAIL.
+- feedback_token_budget_fleet.md — ★ No ack msgs; peer msgs ≤5 lines; idle sessions silent.
+- feedback_data_location_odoo_vs_postgres.md — ★ Money/truth → Odoo; high-write app data → Render PG.
+- feedback_gate_bulk_migration_scope_and_db.md / feedback_reconcile_approval_scope_to_live_data.md — ★ Bulk ops: reconcile code scope vs LIVE data, not just code.
+- feedback_sporadic_bugs_repeat_test.md / feedback_no_conclusion_from_single_test_sporadic.md — ★ Sporadic bug: repeat cycles → failure rate, never one test.
+- feedback_lazy_on_demand_not_prefetch.md — ★ No speculative prefetch; load on open.
+- feedback_no_idle_with_unblocked_work.md — ★ Never idle with unblocked work.
+- feedback_builders_dont_sequence_or_defer.md — ★ Builders never decide pacing; Lead/Dispatcher/DJ do.
+- feedback_audit_stamp_confirm_firsthand.md — ★ Audit stamp = Lead confirms firsthand in ledger.
+- feedback_happy_path_e2e_before_dj.md — ★ Multi-step flow needs Audit happy-path pass before DJ.
+- feedback_batch_send_verify_roster_not_just_text.md — ★ Batch sends: QC the ROSTER, not just the text.
+- feedback_verify_config_premise_before_building.md — ★ Verify a gate's LIVE config value before building on it.
+- feedback_park_writes_its_reason.md — ★ Parking a task → write the reason durably.
+- feedback_cant_headlessly_seed_is_security_feature.md — ★ Can't seed privileged test = security working; no bypass.
+- feedback_restart_sessions_at_fleet_idle.md — ★ Restart long sessions at fleet-idle.
+- feedback_adopt_ideas_token_bounded.md — ★ Adopt outside ideas in bounded token-cheap form.
+- feedback_archive_statements_on_pull.md — ★ Accounting: archive every pulled statement (+Drive).
+- feedback_drift_gets_a_bootpack_rule.md — ★ Every drift → one-line boot-pack rule.
