@@ -5,8 +5,10 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 50c3f0f1-7139-4225-841d-cfe0e4699b31
-  modified: 2026-12-21T00:54:46.064Z
+  modified: 2026-12-23T21:16:12.927Z
 ---
+
+> **★ UPDATE 2026-12-23 (DJ via Dispatcher): DJ is GOING BACK TO USING THE HUD.** He explicitly wants the Zelle "pick the right customer" routing cards in the HUD (top pinned lane) + the matched job screen + My Day. The "no new HUD text cards" freeze is LIFTED — build HUD cards DJ asks for. The direct-thread-link-with-draft method below REMAINS a good fast path (not retired); it now coexists with HUD cards rather than replacing them. STILL stands: items DJ marks done are closed. See [[feedback_dj_distrusts_hud_sends_texts_himself]] for the fuller reversal note.
 
 DJ (2026-12-20): "I'm done with the huds. Until we straighten that out someday... I am taking the confirmations myself. I'm running it through the screens myself because I don't trust the Hud anymore." Supersedes the earlier "customer texts ALWAYS via my HUD" until he says the HUD is trusted again.
 
