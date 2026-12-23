@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 4e67b763-0811-48ad-9309-a03b9da13378
-  modified: 2026-12-23T21:01:31.278Z
+  modified: 2026-12-23T21:15:25.040Z
 ---
 
 **Root cause (found 2026-12-23, Jim Leal blocker forensics):** `/owner/api/inbox/thread_by_partner`
@@ -22,11 +22,17 @@ That is exactly the Jim Leal symptom: send recorded server-side (conv 5107145638
 armed) but GET thread_by_partner @20:38:04 returned the pre-send snapshot. NOT a phone-resolution bug
 (conv key resolved to the right norm). See [[project_texts_sheet_false_no_phone_retry_sentinel]].
 
-**Server follow-up (recommended, NOT yet shipped as of 2026-12-23):** point thread_by_partner's SWR
-`sig` at the shared `inbox_sig()` like the list cache, so a post-send read on any instance busts the
-stale serve. It's an sms.py change — sequence it AFTER the phone-fields sms.py package clears QC (don't
-stack two sms.py changes = collision class). **Why:** without it, cross-instance stale thread reads
-recur on every Odoo-busy / load-balanced moment.
+**Server follow-up — HELD 2026-12-23, it's an INFRA item, not code (DJ's call):** the idea was to point
+thread_by_partner's SWR `sig` at the shared `inbox_sig()` like the list cache. **But Lead confirmed
+firsthand pg_on()=FALSE in prod** — Jim Leal's 20:37:37 send landed in the Odoo `ir.config_parameter`
+conv blob (`wsc.sms.conv.5107145638`), i.e. the LEGACY Odoo conv store is live, SMS_DB_URL is NOT driving
+a shared PG store → `inbox_sig()` returns None → the sig-parity fix would fall back to per-instance
+`'L%d'%_INBOX_MUT` = **INERT** (no shared signal exists to fix cross-instance staleness at this layer).
+This is the [[feedback_verify_config_premise_before_building]] trap — verified BEFORE building, so nothing
+was shipped blind. **The real fix is infra: turn on the SMS PG conv store (set SMS_DB_URL to a live PG);**
+DJ's call. Until then the **client optimistic/persistent bubbles in wsc_thread.js are the live fix** and
+make the UX correct regardless. Note: the full-page `/api/inbox/thread?c=` path already uses the PG shared
+`sms_thread_cache`/`built_sig` — also inert while pg_on=False, same infra dependency.
 
 **Client guard (shipped 2026-12-23, wsc_thread.js):** the Texts sheet now has OPTIMISTIC + PERSISTENT
 send-state — on send it writes a localStorage entry (keyed by PARTNER) and renders an instant
