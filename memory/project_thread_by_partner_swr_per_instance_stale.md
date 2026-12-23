@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 4e67b763-0811-48ad-9309-a03b9da13378
-  modified: 2026-12-23T21:15:25.040Z
+  modified: 2026-12-23T21:34:38.124Z
 ---
 
 **Root cause (found 2026-12-23, Jim Leal blocker forensics):** `/owner/api/inbox/thread_by_partner`
@@ -43,3 +43,13 @@ this makes the UX correct regardless of the server staleness above — a stale r
 text vanish, and there's no duplicate once the server catches up. Covers the WSCThread overlay only
 (job screen / Customer Brain / reeng / command), NOT the full-page v2_inbox thread (own send path).
 Send-RELIABILITY (idem + status re-query + retry) is a separate earlier layer in wsc_send.js.
+
+**Persistent send-state shipped on BOTH text surfaces (2026-12-23):** the optimistic/persistent
+localStorage bubbles (Sending…→Sent·time/🌙Queued/⚠Failed-tap-retry, keyed `wsc_pend:<key>`, merged after
+server bubbles + dropped on body+15min match) now live in wsc_thread.js (Texts sheet, keyed by PARTNER)
+AND v2_inbox.html (full-page thread, keyed by norm — replaced the old transient `_echo` DOM echo). The two
+are SELF-CONTAINED COPIES of the same approach. **PARKED follow-up (Lead tracking; do on the NEXT touch of
+either file, don't re-touch fresh code just for this):** extract a shared `wsc_pendstate.js` both use
+(rule-9). Two nits to fix in that extraction: (1) v2_inbox `_pbLive` has no flow-body-transform branch
+(wsc_thread's does — only matters if a confirm ever transforms the body server-side → brief dup); (2) the
+pending bubble uses `esc()` not linkify/renderBody (cosmetic on the transient bubble).
