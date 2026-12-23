@@ -5,8 +5,10 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: c357000c-2b48-423f-90ce-2e1b8f1f9669
-  modified: 2026-12-20T22:55:53.223Z
+  modified: 2026-12-23T21:15:57.973Z
 ---
+
+> **★ REVERSED 2026-12-23 (DJ via Dispatcher): DJ is GOING BACK TO USING THE HUD.** The "until the HUD is straightened out" condition below has been reached — the HUD send-state/trust work shipped (persistent Sending/Sent bubbles, 715eb01b, 2026-12-23). DJ now WANTS cards in the HUD again: specifically the Zelle "pick the right customer" routing cards must show in the HUD (top pinned lane) + the matched job screen (Zelle/Venmo section, auto-expanded Approve/pick button) + My Day. **The "no new HUD customer-text cards" freeze is LIFTED.** Building HUD cards DJ asks for is expected again. The one part below that STILL stands: items DJ marks done are CLOSED (don't re-report). The thread-link-with-draft method ([[feedback_dj_sends_from_screens_not_hud]]) also remains a good fast path; it coexists with HUD cards. Everything below is the superseded 2026-12-20 state, kept for history.
 
 DJ standing change, effective 2026-12-20 (via Dispatcher), **until the HUD is straightened out**:
 
