@@ -57,3 +57,4 @@
 - [project_eddm_mailing_rules.md](project_eddm_mailing_rules.md) — ★★★ EDDM: PS FORM 3587 MUST be prepped+printed before EVERY Post Office drop (DJ emphatic, 2026-10-28) — mailer info from USPS Business Profile, Reprint Forms re-pulls it; use USPS auto-generated facing slips; file 3587+slips in the mailing's Drive folder. Also: W&SC 9×6.5in (Zoo), 9×6 NOT eligible, address block TOP HALF. Design owns.
 - [project_wsc_print_build_pipeline.md](project_wsc_print_build_pipeline.md) — _design_build.py: .dc.html → proofs + Zoo CMYK press PDFs (2775×2025, SWOP, TrimBox/BleedBox).
 - [Encanto taco shop deal](project_encanto_restaurant_deal.md) — Danny's Corona restaurant buy-in; pro forma doc link
+- [Which Wich Palm Desert listing](project_which_wich_palm_desert_listing.md) — $99k franchise for sale; advised pass
