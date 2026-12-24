@@ -5,8 +5,16 @@ metadata:
   node_type: memory
   type: project
   originSessionId: c357000c-2b48-423f-90ce-2e1b8f1f9669
-  modified: 2026-12-23T23:37:09.445Z
+  modified: 2026-12-24T01:54:49.736Z
 ---
+
+> **★ UPDATE 2026-12-24 — current state (supersedes the job-screen-hop design described below):**
+> - **Wrong-name flow is now a HUD IN-PLACE PICK**, not a job-screen hop. `_submit_routing_card` emits a `kind:'routing_pick'` card (pinned) carrying `routing.candidates` = outstanding customers (armed-unpaid watches via `_awaiting()`, amount-match first). The HUD `card()` routing_pick branch shows one "Record $X → customer" button per candidate + a "Send thank-you text" checkbox; `doPickRecord` POSTs the SAME `/paywatch/record` with the PICKED so_id + the LANDED amount + method + send_thanks. The card has **NO `draft.on_approve`** → no blind inline record in any render path (pinned pick branch; unpinned Money-group fallback = navigate-only). Safe because DJ EXPLICITLY picks (confirmed attribution). Live: `specialist_paywatch.py 8eb2f15e` + `v2_hud.html 8aaece61` @ f0463cc1/4e2710b9. The Build-A "routing card → opens job screen" below is retired; the job-screen record surface stays only for NAME-MATCHED payments.
+> - **The ~45s record spikes are FIXED** by a bounded, jittered 429 backoff INSIDE the money record only (`odoo_money_retry()` context in `shared.py`; paywatch wraps `_execute_payment` in it). `shared.py 734b5b54` + `specialist_paywatch.py 958bae1b`, live, dual-green. OFF-context = byte-identical (429 still fails fast for reads — field-hang fix intact). Normal record is ~2-7s; the 45s was a 429-throttle OUTLIER (Beth, 3:36 PM), not the norm (Sheila same path = ~2-7s).
+> - **B (fast-return + background closeout split) was DROPPED by DJ** — Audit's dual-green found it regressed closeout reliability (the backgrounded finalize ran unprotected + non-durable, with `_reconcile` clearing the card without re-finalizing = silent half-closeout, no auto-heal) for a marginal gain the 429 fix already made moot.
+> - Also live 2026-12-24: paywatch cadence 5-min while armed (`main.py` `minute='*/5'`; the armed-gate keeps idle Gmail at zero); "Send thank-you text" checkbox on the job-screen Approve (default on; server already honored `send_thanks`).
+> - **LESSON (cost me a wrong turn): verify the record PATH via the SO CHATTER (`[Render/PayWatch]` line), NOT the request logs.** Loki dropped Sheila's `/paywatch/record` POST + `[paywatch-timing]` line (she DID record via paywatch — chatter proved it), which nearly led to a false "the HUD uses a different path" conclusion. Ground truth is Odoo (chatter + the account.payment record), not log presence. Ties to [[feedback_verify_collection_and_live_pipe]].
+> - Pending fast-follow: trim a couple redundant Odoo reads in the record cascade (combine invoice create+post) — gated on the log backend recovering so a clean `[paywatch-timing]` per-phase line can confirm the targets.
 
 **Context (Beth Notair, 2026-12-23):** a $110 Zelle arrived from "MEYDENBAUER HOLDINGS LLC" (her LLC, not "Beth Notair"). Paywatch (`specialist_paywatch.py`) matched the $110 to Beth's one armed watch by AMOUNT but the payer NAME didn't match → tier-3 `NEEDS-ROUTING (amount-only, no name)`. It is NOT auto-attributed (the 2026-12-22 guard: amount-only coincidence wrongly carded Wayne's $350 as Eliza, Jose's $250 — amount alone is unreliable).
 
