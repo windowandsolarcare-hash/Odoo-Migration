@@ -1,0 +1,21 @@
+---
+name: project_holdatsend_record_429_silent_drop
+description: "Hold-at-send reschedule texts SENT but their thread+chatter record dropped SILENTLY on an Odoo 429; fixed 2026-12-24 with a durable (retried, never-silent) record helper + a one-shot backfill endpoint."
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: c357000c-2b48-423f-90ce-2e1b8f1f9669
+  modified: 2026-12-24T23:57:18.495Z
+---
+
+**Symptom (Rik Ports, pid 23173, SO 17328, 2026-12-24):** a hold-at-send reschedule text WAS sent to the customer (he tapped the `/c/` offer link and booked) but it never appeared in DJ's inbox thread OR the partner/SO chatter — looked unsent. A plain "short haircut" reply 14s later recorded fine.
+
+**Root cause:** `inbox_send` (routers/owner/sms.py) recorded the outbound inline via `_conv_append` + `_log_odoo`, only on the `_send_sms` success branch. The hold-at-send path HAMMERS Odoo during the mint just before recording (`record_offer`/`get_offer`/`_offer_reply_body`), so ITS record writes are the ones that catch an Odoo **429 throttle** — and BOTH record paths swallow silently: `_conv_set`→`_pset` (`ir.config_parameter set_param`) has `except: pass`, and `_log_odoo`'s `message_post` is a bare try/except. So a 429 dropped the thread write AND the chatter with zero trace. Confirmed via Odoo CHATTER, not logs (Loki also dropped the access line). `SM03e5f512…` in the MINT log was the INBOUND-trigger SID, NOT an outbound SID. `messaging.send()` / `release_holds()` were NOT the gap — they record fine (the quiet-held/8am-released paths route through send()).
+
+**Fix (LIVE 2026-12-24, dual-green, sms.py commit 512c2602 / blob fb5a9ca2):** new `_record_outbound_durable(conv,c,body,partner_id,so_id,ts,source)`: (1) retries a transient 429 on the record writes via `odoo_money_retry(cap_s=4)` — the retry lives INSIDE `odoo_rpc`, before `_pset`'s swallow; (2) NEVER-silent — a partner-chatter hard-fail sets `_rec_ok=False` + prints `[inbox_send] RECORD …`; (3) idempotency is BACKFILL-ONLY (`if ts is not None`) — a LIVE send always appends so a legit >10-min same-text re-nudge records (upstream `recent_sent_at` 10-min TTL + the atomic claim handle true ≤10-min dups). `inbox_send` routes its post-send record through it (hold-at-send passes `hold_so_id` → SO chatter too; plain replies `so_id=None`, partner-only, byte-equivalent). Plus a one-shot owner-authed `POST /owner/api/inbox/backfill_outbound_from_offer {offer_id}` that rebuilds the ACTUAL sent text (offer body + live `/c/` link) and records at the real `offered_at` — SENDS NOTHING. `_apply_pending_hold` + messaging.py untouched.
+
+**Accepted narrow residuals (documented, not fixed):** a SUSTAINED (>4s) 429 still drops the primary thread write silently via `_pset` and the helper returns True — but the same sustained 429 also fails the chatter post → logged + `_rec_ok=False`, and `pg_on()=True` RAISES instead of swallowing; the transient case (Rik's) IS fixed. The backfill is append-idempotent but a re-run RE-POSTS chatter, so run it EXACTLY ONCE (intentional: lets a partial first run — append OK, chatter failed — still be repaired). A process killed mid-request (after Twilio send, before record commit) can't be retry-healed; a `/inbox/send_status`-driven self-heal is the PARKED follow-up, backfill endpoint is the manual stop-gap.
+
+**Verified firsthand:** deploy live + clean boot (SECRET-HEALTH only, no traceback); Rik's backfill landed in-place in the thread (out-msg at ts `2026-12-24T00:38:50+00:00`) + partner 23173 chatter + SO 17328 chatter, nothing sent to Rik.
+
+**Why:** a customer-facing text invisible to DJ breaks the "see it in the thread" rule; the silent 429 swallow is the systemic trap. **How to apply:** any outbound-record write that follows heavy Odoo work must retry the 429 (`odoo_money_retry`) AND surface a failure — never trust a bare `set_param`/`message_post` whose exception is swallowed. Diagnose "sent but not showing" via the SO/partner CHATTER (ground truth), never log-absence (Loki drops lines). Note: `res.partner` has NO `mobile` field in this Odoo 19 instance — use `phone`. See [[project_thread_send_state_persistence]], [[feedback_nothing_fails_silently]], [[feedback_odoo_verify_content_not_status]].
