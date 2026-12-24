@@ -9,5 +9,6 @@ Personal advisory, not ERP. Encanto Tacos & Micheladas, 635 N Main St, Corona CA
 - Known numbers: Clover POS monthly sales $22k–$32k. Rent+utilities $5,300/mo. 2 employees. Beer & wine license, equipment and catering gear included. Chef ideas: ghost kitchen, catering. No P&Ls seen yet.
 - Deliverable: Claude Doc "Encanto Deal Analysis" https://claude.ai/artifact/UVvwvjdG51XXFSKBVHrFAR. Last change Dec 7: chef at $2,000/mo all-in. Annual result with chef minimal: about -$20k / +$8k / +$51k at low/avg/high sales. Cash after the 5-yr loan: about -$3.1k / -$0.7k / +$2.9k per month.
 - Gmail drafts to Danny exist (deal email + 635 N Main location-history PDF). The To is a placeholder; the deal PDF is stale (rev 16).
+- NEW OFFER 2026-12-23: $60k, $15k down, $45k paid at 10% of monthly sales (interest/gross-vs-net unconfirmed). Added as a section in the doc. Avg sales: about -$1.9k/mo during an ~17-mo payback; total cost about $60k vs about $114k before.
 **Why:** DJ asked about it 2026-12-23 and the fleet had no memory of it; it was only found by searching session logs.
 **How to apply:** Start from the doc above. Re-export the PDF before anything is re-sent.
