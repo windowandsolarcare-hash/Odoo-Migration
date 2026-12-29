@@ -171,3 +171,4 @@ Detail lives in topic files; open the matching `idx_<domain>.md` or `Grep` the m
 - feedback_archive_statements_on_pull.md — ★ Accounting: archive every pulled statement (+Drive).
 - feedback_drift_gets_a_bootpack_rule.md — ★ Every drift → one-line boot-pack rule.
 - project_client_telemetry_usage_latency_source.md — Query wsc_client_telemetry PG for real usage (nav) + field latency (slow_api).
+- feedback_byteqc_must_fire_live_pipe_not_just_served_content.md — ★ Byte-QC+green deploy+served-blob ≠ works; fire the real call / reproduce the Odoo call shape.
